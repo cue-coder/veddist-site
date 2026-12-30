@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEDDIST · 베디스트</title>
+<meta name="description" content="브랜드가 움직이는 순간을 끝까지 찍는 영상 프로덕션, 베디스트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Outfit:wght@500;600&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+.foil{background:linear-gradient(112deg,var(--ink) 0%,var(--shine) 38%,var(--ink) 62%,var(--shine) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{--gut:max(32px,calc(50vw - 640px));border-top:1px solid #242424;padding:104px var(--gut);position:relative;overflow:hidden;box-sizing:border-box;will-change:transform,opacity;transform-origin:50% 0;}
+.scard{border:1px solid #242424;border-radius:24px;background:#101010;padding:32px}
+.label{display:flex;align-items:center;gap:8px;font-family:'Inter Tight','Noto Sans KR',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+.label:before{content:'';width:6px;height:6px;border-radius:9px;background:#E5484D}
+.h{margin:0;font-family:'Inter Tight','Noto Sans KR',sans-serif;font-weight:500;letter-spacing:-0.04em;line-height:1.12;font-size:clamp(32px,3.6vw,54px);padding-bottom:.08em;background:linear-gradient(112deg,var(--ink) 0%,var(--shine) 38%,var(--ink) 62%,var(--shine) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.p{margin:0;font-size:16px;line-height:1.75;color:#BDBDBD;max-width:460px}
+.round{width:48px;height:48px;border-radius:999px;background:transparent;display:inline-flex;align-items:center;justify-content:center;border:1px solid #444444;color:var(--fg);cursor:pointer}
+.btn{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.card{border:0;padding:0;background:transparent;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover .thumb{outline:1px solid var(--fg)}
+.scene{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scene:active{cursor:grabbing}
+.snap{scrollbar-width:none}.snap::-webkit-scrollbar{display:none}
+@keyframes prog{from{width:0}to{width:100%}}
+.prog{animation:prog 5s linear forwards}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:48px;border-top:1px solid var(--line)}
+.wrow{display:flex;align-items:center;gap:18px;width:100%;min-height:84px;padding:12px 0;text-align:left;border-bottom:1px solid var(--line);transition:padding .35s cubic-bezier(.16,1,.3,1)}
+.wrow:hover{padding-left:10px}
+.wpic{flex:none;width:104px;height:59px;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wt{font-size:16px;font-weight:500;letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wc{flex:none;font-size:12px;color:var(--sub)}
+@media (max-width:560px){.wc{display:none}.wpic{width:84px;height:48px}}
+.tile{border-radius:24px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub)}
+.menu{position:fixed;z-index:19;left:50%;top:62px;width:min(340px,calc(100% - 24px));box-sizing:border-box;padding:20px 22px 18px;border-radius:24px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid var(--glassbd);box-shadow:0 24px 60px rgba(0,0,0,0.14),inset 0 1px 0 rgba(255,255,255,0.7);color:var(--glassfg);transform-origin:50% 0;transform:translateX(-50%) translateY(-14px) scale(.94,.8);opacity:0;visibility:hidden;pointer-events:none;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .25s,visibility 0s .4s}
+.menu.open{transform:translateX(-50%);opacity:1;visibility:visible;pointer-events:auto;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s,visibility 0s}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--glassline);font-family:'Inter Tight','Noto Sans KR',sans-serif;font-size:18px;font-weight:500;letter-spacing:-0.02em;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1),padding .3s cubic-bezier(.16,1,.3,1)}
+.menu.open .mi{opacity:1;transform:none;transition-delay:var(--d),var(--d),0s}
+a.mi:hover{padding-left:8px}
+.mright{position:relative;width:52px;height:30px;display:inline-flex;align-items:center;justify-content:flex-end}
+.mnum{font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:0.06em;color:var(--glasssub);transition:opacity .2s}
+.mthumb{position:absolute;inset:0;border-radius:7px;background:#3A3A3A;color:#BDBDBD;font-size:8px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(10px) scale(.85);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+a.mi:hover .mnum{opacity:0}
+a.mi:hover .mthumb{opacity:1;transform:none}
+.toast{position:fixed;z-index:18;left:50%;top:62px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:18px 20px;border-radius:22px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid var(--glassbd);box-shadow:0 24px 60px rgba(0,0,0,0.14),inset 0 1px 0 rgba(255,255,255,0.7);color:var(--glassfg);display:flex;flex-direction:column;gap:12px;transform-origin:50% 0;transform:translateX(-50%) translateY(-16px) scale(.4,.6);opacity:0;visibility:hidden;pointer-events:none;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .25s,visibility 0s .4s}
+.toast.open{transform:translateX(-50%);opacity:1;visibility:visible;pointer-events:auto;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .3s,visibility 0s}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--glassbd)}
+.tbtn.primary{background:var(--glassfg);color:var(--bg);border-color:transparent}
+.proc{position:sticky;top:0;height:100vh;min-height:540px;box-sizing:border-box;background:#0A0A0A;border-top:1px solid #242424;color:#EDEDEB;overflow:hidden;padding:84px max(32px,calc(50vw - 640px)) 40px;display:flex;flex-direction:column;gap:32px}
+.pbody{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:clamp(40px,8vw,140px);align-items:stretch}
+.prail{position:relative;list-style:none;margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;justify-content:space-between}
+.pstep{display:flex;align-items:center;gap:16px;width:100%;min-height:44px;text-align:left;transition:color .4s}
+.pstep:hover{color:#FFFFFF}
+.pnum{height:1em;overflow:hidden;font-family:'Outfit',sans-serif;font-weight:500;font-size:clamp(96px,min(24vw,32vh),340px);line-height:1;letter-spacing:-0.03em}
+.preel{display:flex;flex-direction:column;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.preel span{display:block;height:1em;flex:none;width:max-content;padding-right:.06em}
+@media (max-width:800px){.panel{padding-top:72px;padding-bottom:72px}.proc{padding:84px 24px 24px}.pbody{grid-template-columns:minmax(0,1fr)}.prail{display:none}}
+@media (prefers-reduced-motion: reduce){.preel{transition:none}}
+@keyframes recblink{50%{opacity:.25}}
+.rec{animation:recblink 1.2s steps(1) infinite}
+input,textarea{font:inherit;color-scheme:dark}
+@keyframes band{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.band{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.bandtrack{display:flex;width:max-content;animation:band 60s linear infinite}
+.band:hover .bandtrack{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.bandtrack{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>!function(n){"function"==typeof define&&define.amd?define(n):n()}(function(){var n,t,e,i,r,o,f,u,c,a,s,h,l,p,y,d,v,_="http://www.w3.org/2000/svg",w="http://www.w3.org/1999/xhtml",m=null,g=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,C=Array.isArray;function M(n,t){for(var e in t)n[e]=t[e];return n}function S(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(t,e,i){var r,o,f,u={};for(f in e)"key"==f?r=e[f]:"ref"==f?o=e[f]:u[f]=e[f];if(arguments.length>2&&(u.children=arguments.length>3?n.call(arguments,2):i),"function"==typeof t&&t.defaultProps!=m)for(f in t.defaultProps)u[f]===g&&(u[f]=t.defaultProps[f]);return A(t,u,r,o,m)}function A(n,i,r,o,f){var u={type:n,props:i,key:r,ref:o,__k:m,__:m,__b:0,__e:m,__c:m,constructor:g,__v:f==m?++e:f,__i:-1,__u:0};return f==m&&t.vnode!=m&&t.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function E(n,t){if(t==m)return n.__?E(n.__,n.__i+1):m;for(var e;t<n.__k.length;t++)if((e=n.__k[t])!=m&&e.__e!=m)return e.__e;return"function"==typeof n.type?E(n):m}function F(n){if(n.__P&&n.__d){var e=n.__v,i=e.__e,r=[],o=[],f=M({},e);f.__v=e.__v+1,t.vnode&&t.vnode(f),B(n.__P,f,e,n.__n,n.__P.namespaceURI,32&e.__u?[i]:m,r,i==m?E(e):i,!!(32&e.__u),o),f.__v=e.__v,f.__.__k[f.__i]=f,G(r,f,o),e.__e=e.__=null,f.__e!=i&&H(f)}}function H(n){if((n=n.__)!=m&&n.__c!=m)return n.__e=n.__c.base=m,n.__k.some(function(t){if(t!=m&&t.__e!=m)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&r.push(n)&&!T.__r++||o!=t.debounceRendering)&&((o=t.debounceRendering)||f)(T)}function T(){try{for(var n,t=1;r.length;)r.length>t&&r.sort(u),n=r.shift(),t=r.length,F(n)}finally{r.length=T.__r=0}}function j(n,t,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_=i&&i.__k||k,w=t.length;for(c=O(e,t,_,c,w),h=0;h<w;h++)(p=e.__k[h])!=m&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,v=B(n,p,l,r,o,f,u,c,a,s),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&Q(l.ref,m,p),s.push(p.ref,p.__c||y,p)),d==m&&y!=m&&(d=y),4&p.__u?(c=V(p,c,n),l.__e&&(l.__e=m)):"function"==typeof p.type&&v!==g?c=v:y&&(c=y.nextSibling),p.__u&=-7);return e.__e=d,c}function O(n,t,e,i,r){var o,f,u,c,a,s=e.length,h=s,l=0;for(n.__k=new Array(r),o=0;o<r;o++)(f=t[o])!=m&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=A(m,f,m,m,m):C(f)?f=n.__k[o]=A(I,{children:f},m,m,m):f.constructor===g&&f.__b>0?f=n.__k[o]=A(f.type,f.props,f.key,f.ref?f.ref:m,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,a=f.__i=z(f,e,c,h),u=m,-1!=a&&(h--,(u=e[a])&&(u.__u|=2)),u==m||u.__v==m?(-1==a&&(r>s?l--:r<s&&l++),"function"!=typeof f.type&&(f.__u|=4)):a!=c&&(a==c-1?l--:a==c+1?l++:(a>c?l--:l++,f.__u|=4))):n.__k[o]=m;if(h)for(o=0;o<s;o++)(u=e[o])!=m&&0==(2&u.__u)&&(u.__e==i&&(i=E(u)),U(u,u));return i}function V(n,t,e){var i,r;if("function"==typeof n.type){for(i=n.__k,r=0;i&&r<i.length;r++)i[r]&&(i[r].__=n,t=V(i[r],t,e));return t}n.__e!=t&&(t&&n.type&&!t.parentNode&&(t=E(n)),t=e.insertBefore(n.__e,t||m));do{t=t&&t.nextSibling}while(t!=m&&8==t.nodeType);return t}function z(n,t,e,i){var r,o,f,u=n.key,c=n.type,a=t[e],s=a!=m&&0==(2&a.__u);if(a===m&&null==u||s&&u==a.key&&c==a.type)return e;if(i>(s?1:0))for(r=e-1,o=e+1;r>=0||o<t.length;)if((a=t[f=r>=0?r--:o++])!=m&&0==(2&a.__u)&&u==a.key&&c==a.type)return f;return-1}function N(n,t,e){"-"==t[0]?n.setProperty(t,e==m?"":e):n[t]=e==m?"":"number"!=typeof e||x.test(t)?e:e+"px"}function R(n,t,e,i,r){var o,f;n:if("style"==t)if("string"==typeof e)n.style.cssText=e;else{if("string"==typeof i&&(n.style.cssText=i=""),i)for(t in i)e&&t in e||N(n.style,t,"");if(e)for(t in e)i&&e[t]==i[t]||N(n.style,t,e[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(h,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=e,e?i?e[s]=i[s]:(e[s]=l,n.addEventListener(t,o?y:p,o)):n.removeEventListener(t,o?y:p,o);else{if(r==_)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=e==m?"":e;break n}catch(n){}"function"==typeof e||(e==m||!1===e&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==e?"":e))}}function q(n){return function(e){if(this.l){var i=this.l[e.type+n];if(e[a]==m)e[a]=l++;else if(e[a]<i[s])return;return i(t.event?t.event(e):e)}}}function B(n,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_,w,b,x,$,A,F,H,L,T,O=e.type;if(e.constructor!==g)return m;128&i.__u&&(a=!!(32&i.__u),f=[c=e.__e=i.__e]),(h=t.__b)&&h(e);n:if("function"==typeof O){l=u.length;try{if(b=e.props,x=O.prototype&&O.prototype.render,$=(h=O.contextType)&&r[h.__c],A=h?$?$.props.value:h.__:r,i.__c?w=(p=e.__c=i.__c).__=p.__E:(x?e.__c=p=new O(b,A):(e.__c=p=new P(b,A),p.constructor=O,p.render=W),$&&$.sub(p),p.state||(p.state={}),p.__n=r,y=p.__d=!0,p.__h=[],p._sb=[]),x&&p.__s==m&&(p.__s=p.state),x&&O.getDerivedStateFromProps!=m&&(p.__s==p.state&&(p.__s=M({},p.__s)),M(p.__s,O.getDerivedStateFromProps(b,p.__s))),d=p.props,v=p.state,p.__v=e,y)x&&O.getDerivedStateFromProps==m&&p.componentWillMount!=m&&p.componentWillMount(),x&&p.componentDidMount!=m&&p.__h.push(p.componentDidMount);else{if(x&&O.getDerivedStateFromProps==m&&b!==d&&p.componentWillReceiveProps!=m&&p.componentWillReceiveProps(b,A),e.__v==i.__v||!p.__e&&p.shouldComponentUpdate!=m&&!1===p.shouldComponentUpdate(b,p.__s,A)){e.__v!=i.__v&&(p.props=b,p.state=p.__s,p.__d=!1),e.__e=i.__e,e.__k=i.__k,e.__k.some(function(n){n&&(n.__=e)}),k.push.apply(p.__h,p._sb),p._sb=[],p.__h.length&&u.push(p),c=E(i);break n}p.componentWillUpdate!=m&&p.componentWillUpdate(b,p.__s,A),x&&p.componentDidUpdate!=m&&p.__h.push(function(){p.componentDidUpdate(d,v,_)})}if(p.context=A,p.props=b,p.__P=n,p.__e=!1,F=t.__r,H=0,x)p.state=p.__s,p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),k.push.apply(p.__h,p._sb),p._sb=[];else do{p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),p.state=p.__s}while(p.__d&&++H<25);p.state=p.__s,p.getChildContext!=m&&(r=M(M({},r),p.getChildContext())),x&&!y&&p.getSnapshotBeforeUpdate!=m&&(_=p.getSnapshotBeforeUpdate(d,v)),L=h!=m&&h.type===I&&h.key==m?J(h.props.children):h,c=j(n,C(L)?L:[L],e,i,r,o,f,u,c,a,s),p.base=e.__e,e.__u&=-161,p.__h.length&&u.push(p),w&&(p.__E=p.__=m)}catch(n){if(u.length=l,e.__v=m,a||f!=m){if(n.then){for(e.__u|=a?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f!=m&&(f[f.indexOf(c)]=m),e.__e=c}else if(f!=m)for(T=f.length;T--;)S(f[T])}else e.__e=i.__e;e.__k==m&&(e.__k=i.__k||[]),n.then||D(e),t.__e(n,e,i)}}else f==m&&e.__v==i.__v?(e.__k=i.__k,e.__e=i.__e):c=e.__e=K(i.__e,e,i,r,o,f,u,a,s);return(h=t.diffed)&&h(e),128&e.__u?void 0:c}function D(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(D))}function G(n,e,i){for(var r=0;r<i.length;r++)Q(i[r],i[++r],i[++r]);t.__c&&t.__c(e,n),n.some(function(e){try{n=e.__h,e.__h=[],n.some(function(n){n.call(e)})}catch(n){t.__e(n,e.__v)}})}function J(n){return"object"!=typeof n||n==m||n.__b>0?n:C(n)?n.map(J):n.constructor!==g?null:M({},n)}function K(e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,k,x=r.props||b,M=i.props,$=i.type;if("svg"==$?f=_:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=w),u!=m)for(h=0;h<u.length;h++)if((d=u[h])&&"setAttribute"in d==!!$&&($?d.localName==$:3==d.nodeType)){e=d,u[h]=m;break}if(e==m){if($==m)return document.createTextNode(M);e=document.createElementNS(f,$,M.is&&M),a&&(t.__m&&t.__m(i,u),a=!1),u=m}if($==m)x===M||a&&e.data==M||(e.data=M);else{if(u="textarea"==$&&M.defaultValue!=m?m:u&&n.call(e.childNodes),!a&&u!=m)for(x={},h=0;h<e.attributes.length;h++)x[(d=e.attributes[h]).name]=d.value;for(h in x)d=x[h],"dangerouslySetInnerHTML"==h?p=d:"children"==h||h in M||"value"==h&&"defaultValue"in M||"checked"==h&&"defaultChecked"in M||R(e,h,m,d,f);for(h in M)d=M[h],"children"==h?y=d:"dangerouslySetInnerHTML"==h?l=d:"value"==h?v=d:"checked"==h?k=d:a&&"function"!=typeof d||x[h]===d||R(e,h,d,x[h],f);if(l)a||p&&(l.__html==p.__html||l.__html==e.innerHTML)||(e.innerHTML=l.__html),i.__k=[];else if(p&&(e.innerHTML=""),j("template"==i.type?e.content:e,C(y)?y:[y],i,r,o,"foreignObject"==$?w:f,u,c,u?u[0]:r.__k&&E(r,0),a,s),u!=m)for(h=u.length;h--;)S(u[h]);a&&"textarea"!=$||(h="value","progress"==$&&v==m?e.removeAttribute("value"):v!=g&&(v!==e[h]||"progress"==$&&!v||"option"==$&&v!=x[h])&&R(e,h,v,x[h],f),h="checked",k!=g&&k!=e[h]&&R(e,h,k,x[h],f))}return e}function Q(n,e,i){try{if("function"==typeof n){var r="function"==typeof n.__u;r&&n.__u(),r&&e==m||(n.__u=n(e))}else n.current=e}catch(n){t.__e(n,i)}}function U(n,e,i){var r,o;if(t.unmount&&t.unmount(n),(r=n.ref)&&(r.current&&r.current!=n.__e||Q(r,m,e)),(r=n.__c)!=m){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(n){t.__e(n,e)}r.base=r.__P=r.__n=m}if(r=n.__k)for(o=0;o<r.length;o++)r[o]&&U(r[o],e,i||"function"!=typeof n.type);i||S(n.__e),n.__c=n.__=n.__e=g}function W(n,t,e){return this.constructor(n,e)}function X(e,i,r){var o,f,u,c;i==document&&(i=document.documentElement),t.__&&t.__(e,i),f=(o="function"==typeof r)?m:r&&r.__k||i.__k,u=[],c=[],B(i,e=(!o&&r||i).__k=$(I,m,[e]),f||b,b,i.namespaceURI,!o&&r?[r]:f?m:i.firstChild?n.call(i.childNodes):m,u,!o&&r?r:f?f.__e:i.firstChild,o,c),G(u,e,c),e.props.children=m}n=k.slice,t={__e:function(n,t,e,i){for(var r,o,f;t=t.__;)if((r=t.__c)&&!r.__)try{if((o=r.constructor)&&o.getDerivedStateFromError!=m&&(r.setState(o.getDerivedStateFromError(n)),f=r.__d),r.componentDidCatch!=m&&(r.componentDidCatch(n,i||{}),f=r.__d),f)return r.__E=r}catch(t){n=t}throw n}},e=0,i=function(n){return n!=m&&n.constructor===g},P.prototype.setState=function(n,t){var e;e=this.__s!=m&&this.__s!=this.state?this.__s:this.__s=M({},this.state),"function"==typeof n&&(n=n(M({},e),this.props)),n&&M(e,n),n!=m&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,r=[],f="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,u=function(n,t){return n.__v.__b-t.__v.__b},T.__r=0,c=Math.random().toString(8),a="__d"+c,s="__a"+c,h=/(PointerCapture)$|Capture$/i,l=0,p=q(!1),y=q(!0),d=0,v={__proto__:null,render:X,hydrate:function n(t,e){X(t,e,n)},createElement:$,h:$,Fragment:I,createRef:function(){return{current:m}},isValidElement:i,Component:P,cloneElement:function(t,e,i){var r,o,f,u,c=M({},t.props);for(f in t.type&&t.type.defaultProps&&(u=t.type.defaultProps),e)"key"==f?r=e[f]:"ref"==f?o=e[f]:c[f]=e[f]===g&&u!=g?u[f]:e[f];return arguments.length>2&&(c.children=arguments.length>3?n.call(arguments,2):i),A(t.type,c,r||t.key,o||t.ref,m)},createContext:function(n){function t(n){var e,i;return this.getChildContext||(e=new Set,(i={})[t.__c]=this,this.getChildContext=function(){return i},this.componentWillUnmount=function(){e=m},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&e.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){e.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){e&&e.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+d++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},toChildArray:function n(t,e){return e=e||[],t==m||"boolean"==typeof t||(C(t)?t.some(function(t){n(t,e)}):e.push(t)),e},options:t},typeof module<"u"?module.exports=v:self.preact=v});
+//# sourceMappingURL=preact.min.umd.js.map
+</script>
+<script>
+const __TREE__ = [["div",{"ref":"{{rootRef}}","style":"--glass: {{t.glass}}; --glassfg: {{t.glassfg}}; --glassline: {{t.glassline}}; --glassbd: {{t.glassbd}}; --glasssub: {{t.glasssub}}; --bg: {{t.bg}}; --panel: {{t.panel}}; --panel2: {{t.panel2}}; --fg: {{t.fg}}; --sub: {{t.sub}}; --line: {{t.line}}; --ink: {{t.ink}}; --shine: {{t.shine}}; --invbg: {{t.invbg}}; --invfg: {{t.invfg}}; background: var(--bg); color: var(--fg); font-family: 'Noto Sans KR', sans-serif; min-height: 100vh; position: relative; overflow: clip; "},[["svg",{"style":"position: fixed; inset: 0; width: 100%; height: 100%; opacity: {{grain}}; mix-blend-mode: screen; pointer-events: none; z-index: 5","aria-hidden":"true"},[["filter",{"id":"gk"},[["feturbulence",{"type":"fractalNoise","baseFrequency":"1.1","numOctaves":"3","stitchTiles":"stitch"},[]],["fecolormatrix",{"type":"saturate","values":"0"},[]]]],["rect",{"width":"100%","height":"100%","filter":"url(#gk)"},[]]]],["header",{"style":"position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px max(32px, calc(50vw - 640px))"},[["a",{"href":"#top","class":"foil","style":"font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500"},["VEDDIST"]],["a",{"href":"#contact","style":"display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 15px"},["프로젝트 문의"]]]],["div",{"style":"position: fixed; z-index: 20; left: 50%; top: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: linear-gradient(112deg, #9A9A98 0%, #E8E8E5 36%, #ABABA8 62%, #DCDCD9 100%); border: 1px solid rgba(255,255,255,0.7); color: #141414; font-family: 'Inter Tight', sans-serif; font-size: 13px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.8)"},[["button",{"class":"btn","onClick":"{{toggleMenu}}","aria-expanded":"{{menuExp}}","style":"display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 0 14px"},[["sc-if",{"value":"{{menuOpen}}"},[["svg",{"width":"16","height":"16","viewBox":"0 0 16 16","fill":"none","stroke":"currentColor","stroke-width":"1.4","aria-hidden":"true"},[["path",{"d":"M2 2l12 12M14 2L2 14"},[]]]]]],["sc-if",{"value":"{{menuClosed}}"},[["svg",{"width":"18","height":"12","viewBox":"0 0 18 12","fill":"none","stroke":"currentColor","stroke-width":"1.4","aria-hidden":"true"},[["path",{"d":"M1 2h16M1 10h16"},[]]]]]],["span",{},["{{menuLabel}}"]]]],["span",{"title":"스크롤 타임코드","style":"display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 13px; box-sizing: border-box; border-radius: 999px; background: rgba(0,0,0,0.1); font-variant-numeric: tabular-nums; letter-spacing: 0.02em"},[["span",{"aria-hidden":"true","style":"width: 7px; height: 7px; border-radius: 9px; background: #E5484D"},[]],["span",{"ref":"{{pctRef}}"},["00:00:00"]]]]]],["div",{"class":"{{toastCls}}","role":"status","aria-live":"polite","onMouseEnter":"{{toastEnter}}","onMouseLeave":"{{toastLeave}}"},[["div",{"style":"display: flex; align-items: center; gap: 8px; font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.08em; color: var(--glasssub); font-variant-numeric: tabular-nums"},[["span",{"class":"rec","style":"width: 7px; height: 7px; border-radius: 9px; background: #E5484D"},[]],"REC · 00:30:00"]],["p",{"style":"margin: 0; font-family: 'Inter Tight', 'Noto Sans KR', sans-serif; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.45"},["벌써 30초째 보고 계세요.",["br",{},[]],"이 30초, 당신의 브랜드로 채워볼까요?"]],["div",{"style":"display: flex; gap: 8px"},[["a",{"href":"#contact","class":"tbtn primary","onClick":"{{toastClose}}"},["문의하기"]],["button",{"class":"btn tbtn","onClick":"{{toastClose}}"},["계속 보기"]]]]]],["nav",{"class":"{{menuCls}}","aria-label":"메뉴","aria-hidden":"{{menuHidden}}"},[["div",{"class":"mi","style":"--d: 40ms; border: 0; padding: 0 0 6px; font-family: 'Outfit', sans-serif; font-size: 10px; letter-spacing: 0.1em; color: var(--glasssub)"},[["span",{},["INDEX"]],["span",{},["VEDDIST · studio_"]]]],["a",{"href":"#top","class":"mi","style":"--d: 80ms","onClick":"{{closeMenu}}"},[["span",{},["Work"]],["span",{"class":"mright"},[["span",{"class":"mnum"},["01"]],["span",{"class":"mthumb","style":"background: {{menuPics.work}}"},[]]]]]],["a",{"href":"#index","class":"mi","style":"--d: 120ms","onClick":"{{closeMenu}}"},[["span",{},["All Works"]],["span",{"class":"mright"},[["span",{"class":"mnum"},["02"]],["span",{"class":"mthumb","style":"background: {{menuPics.index}}"},[]]]]]],["a",{"href":"#reels","class":"mi","style":"--d: 160ms","onClick":"{{closeMenu}}"},[["span",{},["Reels"]],["span",{"class":"mright"},[["span",{"class":"mnum"},["03"]],["span",{"class":"mthumb","style":"background: {{menuPics.reels}}"},[]]]]]],["a",{"href":"#services","class":"mi","style":"--d: 200ms","onClick":"{{closeMenu}}"},[["span",{},["Services"]],["span",{"class":"mright"},[["span",{"class":"mnum"},["04"]],["span",{"class":"mthumb","style":"background: {{menuPics.services}}"},[]]]]]],["a",{"href":"#process","class":"mi","style":"--d: 240ms","onClick":"{{closeMenu}}"},[["span",{},["Process"]],["span",{"class":"mright"},[["span",{"class":"mnum"},["05"]],["span",{"class":"mthumb","style":"background: {{menuPics.process}}"},[]]]]]],["a",{"href":"#contact","class":"mi","style":"--d: 280ms; border: 0","onClick":"{{closeMenu}}"},[["span",{},["Contact"]],["span",{"class":"mright"},[["span",{"class":"mnum"},["06"]],["span",{"class":"mthumb","style":"background: {{menuPics.contact}}"},[]]]]]],["div",{"class":"mi","style":"--d: 340ms; border: 0; padding: 14px 0 0; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--glasssub)"},[["a",{"href":"mailto:cue@veddist.com"},["cue@veddist.com"]],["a",{"href":"#top"},["Instagram ↗"]]]]]],["div",{"ref":"{{barTRef}}","aria-hidden":"true","style":"position: fixed; z-index: 40; left: 0; right: 0; top: 0; height: 50vh; background: #070707; pointer-events: none"},[]],["div",{"ref":"{{barBRef}}","aria-hidden":"true","style":"position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: 50vh; background: #070707; pointer-events: none"},[]],["div",{"ref":"{{introRef}}","aria-hidden":"true","style":"position: fixed; z-index: 41; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; --ink: #8A8A8A; --shine: #F2F2F0"},[["span",{"class":"foil","style":"font-family: 'Outfit', sans-serif; font-size: 30px; font-weight: 500"},["VEDDIST"]],["span",{"style":"display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.12em; color: #8A8A8A"},[["span",{"style":"width: 6px; height: 6px; border-radius: 9px; background: #E5484D"},[]],"REC · studio_"]]]],["main",{"style":"position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0"},[["section",{"id":"top","class":"panel","style":"padding: 0; border-top: 0; height: 880px; display: flex; flex-direction: column"},[["div",{"class":"label","style":"position: absolute; z-index: 3; left: var(--gut); top: 20px"},["Selected Work"]],["div",{"class":"scene","onPointerDown":"{{down}}","onWheel":"{{wheel}}","style":"position: relative; flex: 1 1 auto; perspective: 1100px; perspective-origin: 50% 46%; overflow: hidden"},[["div",{"ref":"{{camRef}}","style":"position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(-120px) rotateX(22deg)"},[["div",{"ref":"{{cylRef}}","style":"position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d"},[["sc-for",{"list":"{{cards}}","as":"c"},[["button",{"class":"card","onClick":"{{c.pick}}","aria-label":"{{c.aria}}","style":"position: absolute; left: -85px; top: -95px; width: 170px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: {{c.tf}}; display: flex; flex-direction: column; gap: 8px"},[["span",{"class":"thumb","style":"display: flex; align-items: center; justify-content: center; width: 170px; height: {{c.h}}; border-radius: 12px; overflow: hidden; background: {{c.tone}}"},[["sc-if",{"value":"{{c.hasVid}}"},[["video",{"src":"{{c.vid}}","poster":"{{c.img}}","autoplay":"","muted":"","loop":"","playsinline":"","preload":"auto","draggable":"false","style":"width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none"},[]]]],["sc-if",{"value":"{{c.stillImg}}"},[["img",{"src":"{{c.img}}","alt":"","loading":"lazy","draggable":"false","style":"width: 100%; height: 100%; object-fit: cover; display: block"},[]]]],["sc-if",{"value":"{{c.noImg}}"},[["span",{"class":"foil","style":"padding: 0 12px; text-align: center; font-size: 16px; font-weight: 500; letter-spacing: -0.02em"},["{{c.brand}}"]]]]]],["span",{"style":"font-family: 'Inter Tight', sans-serif; font-size: 12px; font-weight: 600"},["{{c.title}}"]],["span",{"style":"font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.04em; color: var(--sub)"},["{{c.type}}"]]]]]]]]]],["div",{"style":"position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 50% 46%, transparent 55%, var(--panel) 100%)"},[]]]],["div",{"ref":"{{heroTextRef}}","style":"position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 var(--gut) 56px; pointer-events: none; opacity: 0"},[["div",{"style":"display: flex; flex-direction: column; gap: 14px"},[["h1",{"class":"h","style":"font-size: clamp(32px, 3.8vw, 56px)"},["브랜드가 움직이는 순간,",["br",{},[]],"끝까지 찍습니다."]],["p",{"class":"p"},["끌어서 돌려보고, 작업을 누르면 영상이 나와요."]]]],["a",{"href":"#reels","class":"round","aria-label":"아래로","style":"pointer-events: auto"},[["svg",{"width":"18","height":"18","viewBox":"0 0 18 18","fill":"none","stroke":"currentColor","stroke-width":"1.5","aria-hidden":"true"},[["path",{"d":"M9 2v14M3 10l6 6 6-6"},[]]]]]]]],["sc-if",{"value":"{{hasSel}}"},[["div",{"onClick":"{{closeSel}}","style":"position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)"},[]],["div",{"role":"dialog","aria-modal":"true","aria-label":"{{sel.aria}}","style":"position: fixed; z-index: 501; left: 50%; top: 50%; transform: translate(-50%, -50%); width: {{sel.dw}}; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 12px 12px 18px; border-radius: 26px; background: #161616; border: 1px solid #2E2E2E; box-shadow: 0 40px 120px rgba(0,0,0,0.8)"},[["sc-if",{"value":"{{sel.hasVid}}"},[["video",{"src":"{{sel.vid}}","poster":"{{sel.img}}","controls":"","autoplay":"","muted":"","loop":"","playsinline":"","style":"display: block; width: 100%; aspect-ratio: {{sel.vratio}}; border-radius: 16px; background: #000000; object-fit: cover"},[]]]],["sc-if",{"value":"{{sel.noVid}}"},[["span",{"class":"tile","style":"display: flex; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden"},[["sc-if",{"value":"{{sel.img}}"},[["img",{"src":"{{sel.img}}","alt":"","style":"width: 100%; height: 100%; object-fit: cover; display: block"},[]]]],["sc-if",{"value":"{{sel.noImg}}"},[["span",{"class":"foil","style":"padding: 0 8px; text-align: center; font-size: 20px"},["{{sel.brand}}"]]]]]]]],["div",{"style":"display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 0 6px"},[["div",{"style":"flex: 1 1 200px; display: flex; flex-direction: column; gap: 5px; min-width: 0"},[["span",{"style":"font-size: {{sel.tsz}}; font-weight: 600; line-height: 1.3"},["{{sel.title}}"]],["span",{"style":"font-size: 13px; color: var(--sub)"},["{{sel.type}}"]],["sc-if",{"value":"{{sel.desc}}"},[["span",{"style":"margin-top: 6px; font-size: 15px; line-height: 1.6; color: #C8C8C6"},["{{sel.desc}}"]]]]]],["div",{"style":"display: flex; gap: 8px; margin-left: auto"},[["button",{"class":"btn","onClick":"{{closeSel}}","aria-label":"닫기","style":"width: 44px; height: 44px; border-radius: 999px; border: 1px solid #3A3A3A; display: inline-flex; align-items: center; justify-content: center"},[["svg",{"width":"14","height":"14","viewBox":"0 0 14 14","fill":"none","stroke":"currentColor","stroke-width":"1.5","aria-hidden":"true"},[["path",{"d":"M1 1l12 12M13 1L1 13"},[]]]]]]]]]]]]]]]],["section",{"id":"index","class":"panel","style":"display: flex; flex-direction: column; gap: 36px"},[["div",{"class":"label"},["All Works"]],["div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"},[["h2",{"class":"h"},["지금까지 만든",["br",{},[]],"영상들."]],["div",{"role":"group","aria-label":"종류로 고르기","style":"display: flex; flex-wrap: wrap; gap: 8px"},[["sc-for",{"list":"{{cats}}","as":"k"},[["button",{"class":"btn","onClick":"{{k.pick}}","aria-pressed":"{{k.on}}","style":"min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: {{k.fg}}; font-size: 14px"},["{{k.label}} ",["span",{"style":"font-family: 'Outfit', sans-serif; font-size: 12px; opacity: .65"},["{{k.n}}"]]]]]]]]]],["div",{"style":"position: relative"},[["div",{"class":"wgrid"},[["sc-for",{"list":"{{listed}}","as":"w"},[["button",{"class":"btn wrow","onClick":"{{w.open}}","aria-label":"{{w.aria}}","style":"cursor: {{w.cursor}}"},[["span",{"class":"wpic","style":"background: {{w.tone}}"},[["sc-if",{"value":"{{w.img}}"},[["img",{"src":"{{w.img}}","alt":"","loading":"lazy","style":"width: 100%; height: 100%; object-fit: cover; display: block"},[]]]],["sc-if",{"value":"{{w.noImg}}"},[["span",{"class":"foil","style":"font-family: 'Outfit', sans-serif; font-size: 15px"},["{{w.ini}}"]]]]]],["span",{"style":"flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"},[["span",{"class":"wt"},["{{w.title}}"]],["span",{"style":"font-size: 13px; color: var(--sub)"},["{{w.brand}}"]]]],["span",{"class":"wc"},["{{w.cat}}"]],["span",{"aria-hidden":"true","style":"flex: none; width: 16px; text-align: right; color: var(--sub)"},["{{w.mark}}"]]]]]]]],["sc-if",{"value":"{{fadeOn}}"},[["div",{"style":"position: absolute; left: 0; right: 0; bottom: -2px; height: 260px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, rgba(10,10,10,0.75) 45%, #0A0A0A 85%); pointer-events: none"},[["button",{"class":"btn","onClick":"{{toggleMore}}","aria-expanded":"{{moreOpen}}","style":"pointer-events: auto; min-height: 48px; padding: 0 28px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #EDEDEB; color: #0A0A0A; font-size: 14px; font-weight: 600"},["{{moreLabel}} ",["svg",{"width":"12","height":"12","viewBox":"0 0 12 12","fill":"none","stroke":"currentColor","stroke-width":"1.6","aria-hidden":"true"},[["path",{"d":"M2 4l4 4 4-4"},[]]]]]]]]]]]],["sc-if",{"value":"{{moreBelow}}"},[["div",{"style":"display: flex; justify-content: center"},[["button",{"class":"btn","onClick":"{{toggleMore}}","aria-expanded":"{{moreOpen}}","style":"min-height: 48px; padding: 0 28px; border-radius: 999px; border: 1px solid #3A3A3A; font-size: 14px"},["{{moreLabel}}"]]]]]]]],["section",{"id":"reels","class":"panel","style":"min-height: 900px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch"},[["div",{"style":"flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px"},[["div",{"class":"label"},["Reels"]],["div",{"style":"display: flex; flex-direction: column; gap: 18px"},[["h2",{"class":"h"},["릴스 넘기듯,",["br",{},[]],"작업을 봅니다."]],["p",{"class":"p"},["세로로 만든 작업을 종류별로 5초씩 보여드려요. 위로 넘기거나 목록을 눌러보세요."]],["div",{"role":"group","aria-label":"릴스 종류","style":"display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"},[["sc-for",{"list":"{{reelCats}}","as":"q"},[["button",{"class":"btn","onClick":"{{q.pick}}","aria-pressed":"{{q.on}}","style":"min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{q.bd}}; background: {{q.bg}}; color: {{q.fg}}; font-size: 14px"},["{{q.label}}"]]]]]],["ol",{"style":"list-style: none; margin: 16px 0 0; padding: 0; max-width: 420px; border-top: 1px solid var(--line)"},[["sc-for",{"list":"{{reels}}","as":"r"},[["li",{"style":"border-bottom: 1px solid var(--line)"},[["button",{"class":"btn","onClick":"{{r.go}}","aria-current":"{{r.cur}}","style":"width: 100%; min-height: 50px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; opacity: {{r.op}}"},[["span",{"style":"font-size: 15px"},["{{r.title}}"]],["span",{"style":"font-size: 12px; color: var(--sub)"},["{{r.type}}"]]]]]]]]]]]]]],["div",{"style":"flex: 1 1 380px; display: flex; align-items: center; justify-content: center"},[["div",{"onMouseEnter":"{{reelEnter}}","onMouseLeave":"{{reelLeave}}","style":"width: 340px; max-width: 100%; aspect-ratio: 9 / 19; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #0B0B0B; box-shadow: 0 40px 100px rgba(0,0,0,0.25)"},[["div",{"style":"position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #000000; color: #FFFFFF"},[["div",{"class":"snap","ref":"{{reelRef}}","onScroll":"{{onReel}}","style":"position: absolute; left: 0; right: 0; top: 0; bottom: 58px; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain"},[["sc-for",{"list":"{{reels}}","as":"r"},[["div",{"data-slide":"{{r.i}}","style":"position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: {{r.tone}}; display: flex; align-items: center; justify-content: center"},[["sc-if",{"value":"{{r.vid}}"},[["video",{"data-reel":"","src":"{{r.vid}}","poster":"{{r.poster}}","playsinline":"","preload":"metadata","style":"position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"},[]]]],["sc-if",{"value":"{{r.img}}"},[["img",{"src":"{{r.img}}","alt":"","style":"position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"},[]]]],["sc-if",{"value":"{{r.noImg}}"},[["span",{"class":"foil","style":"font-size: 30px; font-weight: 500; letter-spacing: -0.03em"},["{{r.brand}}"]]]],["div",{"style":"position: absolute; z-index: 1; right: 10px; bottom: 96px; display: flex; flex-direction: column; align-items: center; gap: 18px"},[["button",{"class":"btn","onClick":"{{r.like}}","aria-label":"좋아요","aria-pressed":"{{r.likedAttr}}","style":"display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; font-size: 11px"},[["svg",{"width":"26","height":"26","viewBox":"0 0 24 24","fill":"{{r.heartFill}}","stroke":"{{r.heartStroke}}","stroke-width":"1.8","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"},[]]]],["span",{},["좋아요"]]]],["a",{"href":"#contact","aria-label":"문의하기","style":"display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; font-size: 11px"},[["svg",{"width":"26","height":"26","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"1.8","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6z"},[]]]],["span",{},["문의"]]]],["a",{"href":"{{r.href}}","target":"_blank","rel":"noopener","aria-label":"전체 영상 링크","style":"display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; font-size: 11px"},[["svg",{"width":"26","height":"26","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"1.8","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z"},[]]]],["span",{},["링크"]]]]]],["div",{"style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 74px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); display: flex; flex-direction: column; gap: 10px; pointer-events: none"},[["div",{"style":"display: flex; align-items: center; gap: 8px"},[["span",{"aria-hidden":"true","style":"width: 32px; height: 32px; border-radius: 999px; background: #111111; border: 1px solid #555555; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600"},["V"]],["span",{"style":"font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600"},["veddist.studio"]],["span",{"style":"padding: 4px 10px; border: 1px solid rgba(255,255,255,0.7); border-radius: 8px; font-size: 12px"},["팔로우"]]]],["span",{"style":"font-size: 13px; line-height: 1.5"},["{{r.title}} · {{r.type}} ",["span",{"style":"color: #BDBDBD"},["… 더 보기"]]]],["span",{"style":"display: flex; align-items: center; gap: 6px; font-size: 12px; color: #E4E4E2; min-width: 0"},[["svg",{"width":"12","height":"12","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M9 18V5l12-2v13"},[]],["circle",{"cx":"6","cy":"18","r":"3"},[]],["circle",{"cx":"18","cy":"16","r":"3"},[]]]],["span",{"style":"min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"},["{{r.meta}} · 원본 오디오"]]]]]],["div",{"style":"position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,0.2)"},[["sc-if",{"value":"{{r.vid}}"},[["div",{"data-reelbar":"","style":"height: 100%; width: 0; background: #FFFFFF"},[]]]],["sc-if",{"value":"{{r.still}}"},[["div",{"class":"prog","style":"height: 100%; background: #FFFFFF"},[]]]]]]]]]]]],["div",{"style":"position: absolute; left: 0; right: 0; top: 0; padding: 22px 18px 0; display: flex; justify-content: space-between; align-items: center; pointer-events: none"},[["span",{"style":"font-size: 20px; font-weight: 700; letter-spacing: -0.02em"},["릴스"]],["sc-if",{"value":"{{reelStill}}"},[["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#FFFFFF","stroke-width":"1.8","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"},[]],["circle",{"cx":"12","cy":"13","r":"3.5"},[]]]]]],["sc-if",{"value":"{{reelPlays}}"},[["button",{"class":"btn","onClick":"{{toggleSound}}","aria-pressed":"{{soundOn}}","style":"pointer-events: auto; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #0A0A0A; font-size: 13px; font-weight: 600"},[["svg",{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M4 9h4l5-4v14l-5-4H4z"},[]],["path",{"d":"M17 9c1.5 1.5 1.5 4.5 0 6"},[]]]],"{{soundLabel}}"]]]]]],["div",{"aria-hidden":"true","style":"position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: flex; justify-content: space-around; align-items: center; background: #000000; border-top: 1px solid #222222"},[["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#FFFFFF","stroke-width":"1.8","stroke-linejoin":"round"},[["path",{"d":"M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"},[]]]],["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#FFFFFF","stroke-width":"1.8"},[["circle",{"cx":"11","cy":"11","r":"7"},[]],["path",{"d":"M20.5 20.5L16 16"},[]]]],["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#FFFFFF","stroke-width":"1.8","stroke-linejoin":"round"},[["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"5"},[]],["path",{"d":"M12 8v8M8 12h8"},[]]]],["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"#FFFFFF","stroke":"#FFFFFF","stroke-width":"1.8","stroke-linejoin":"round"},[["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"5"},[]],["path",{"d":"M10 9l5 3-5 3z","fill":"#000000","stroke":"#000000"},[]]]],["span",{"style":"width: 26px; height: 26px; border-radius: 999px; background: #111111; border: 1.5px solid #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600"},["V"]]]]]]]]]]]],["div",{"id":"services","class":"panel","style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px"},[["sc-for",{"list":"{{services}}","as":"s"},[["section",{"class":"scard","style":"min-height: 720px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px"},[["div",{"class":"label"},["{{s.en}}"]],["div",{"style":"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; width: 100%; align-self: center"},[["sc-for",{"list":"{{s.tiles}}","as":"g"},[["div",{"class":"tile","style":"grid-column: {{g.span}}; aspect-ratio: {{g.ratio}}; overflow: hidden"},[["sc-if",{"value":"{{g.img}}"},[["img",{"src":"{{g.img}}","alt":"","loading":"lazy","style":"width: 100%; height: 100%; object-fit: cover; display: block"},[]]]],["sc-if",{"value":"{{g.noImg}}"},[["span",{"class":"foil","style":"font-size: 20px; font-weight: 500; letter-spacing: -0.02em"},["{{g.brand}}"]]]]]]]]]],["div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px"},[["div",{"style":"display: flex; flex-direction: column; gap: 16px"},[["h2",{"class":"h","style":"white-space: pre-line"},["{{s.head}}"]],["p",{"class":"p"},["{{s.desc}}"]]]],["a",{"href":"#contact","class":"round","aria-label":"{{s.aria}}"},[["svg",{"width":"16","height":"16","viewBox":"0 0 16 16","fill":"none","stroke":"currentColor","stroke-width":"1.5","aria-hidden":"true"},[["path",{"d":"M4 12L12 4M5 4h7v7"},[]]]]]]]]]]]]]],["section",{"class":"panel","style":"display: flex; flex-direction: column; gap: 48px"},[["div",{"class":"label"},["Shoot & Edit"]],["h2",{"class":"h"},["필요한 만큼만",["br",{},[]],"맡기세요."]],["div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px"},[["div",{"style":"border: 1px solid #2A2A2A; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 220px"},[["span",{"style":"font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--sub)"},["A"]],["span",{"style":"font-size: 24px; font-weight: 500; letter-spacing: -0.03em"},["기획부터 납품까지"]],["span",{"style":"font-size: 15px; line-height: 1.7; color: var(--sub)"},["브랜드 분석, 기획안·콘티, 캐스팅·로케이션, 촬영, 편집, 납품까지 전부."]]]],["div",{"style":"border: 1px solid #2A2A2A; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 220px"},[["span",{"style":"font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--sub)"},["B"]],["span",{"style":"font-size: 24px; font-weight: 500; letter-spacing: -0.03em"},["촬영 + 편집"]],["span",{"style":"font-size: 15px; line-height: 1.7; color: var(--sub)"},["기획은 이미 있을 때. 현장 촬영과 후반 작업을 맡습니다."]]]],["div",{"style":"border: 1px solid #2A2A2A; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 220px"},[["span",{"style":"font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--sub)"},["C"]],["span",{"style":"font-size: 24px; font-weight: 500; letter-spacing: -0.03em"},["편집만"]],["span",{"style":"font-size: 15px; line-height: 1.7; color: var(--sub)"},["찍어둔 영상이 있을 때. 컷편집, 자막, 색보정, 사운드까지."]]]]]]]],["section",{"id":"process","ref":"{{procRef}}","style":"position: relative; height: 460vh"},[["div",{"class":"proc"},[["div",{"style":"display: flex; justify-content: space-between; align-items: center; gap: 16px"},[["div",{"class":"label"},["Process"]],["span",{"style":"font-family: 'Inter Tight', 'Noto Sans KR', sans-serif; font-size: 12px; color: #9A9A9A"},["브랜드필름 기준 보통 3~5주"]]]],["div",{"class":"pbody"},[["ol",{"class":"prail"},[["span",{"aria-hidden":"true","style":"position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #2A2A2A"},[]],["span",{"aria-hidden":"true","ref":"{{railRef}}","style":"position: absolute; left: 0; top: 0; width: 1px; height: 0; background: linear-gradient(180deg, #7C7C7C 0%, #F4F4F2 100%)"},[]],["sc-for",{"list":"{{steps}}","as":"st"},[["li",{},[["button",{"class":"btn pstep","onClick":"{{st.go}}","aria-label":"{{st.aria}}","aria-current":"{{st.cur}}","style":"color: {{st.railFg}}"},[["span",{"style":"font-family: 'Outfit', sans-serif; font-size: 13px; font-variant-numeric: tabular-nums"},["{{st.no}}"]],["span",{"style":"font-size: 17px; font-weight: 500; letter-spacing: -0.02em"},["{{st.name}}"]]]]]]]]]],["div",{"style":"display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0"},[["div",{"class":"pnum","aria-hidden":"true"},[["div",{"class":"preel","style":"transform: {{reelTf}}"},[["sc-for",{"list":"{{steps}}","as":"st"},[["span",{"class":"foil"},["{{st.no}}"]]]]]]]],["div",{"ref":"{{ptextRef}}","style":"display: flex; flex-direction: column; gap: 16px"},[["h2",{"class":"h","style":"font-size: clamp(32px, 4vw, 60px)"},["{{cur.name}}"]],["p",{"style":"margin: 0; max-width: 560px; font-size: 17px; line-height: 1.75; color: #BDBDBD"},["{{cur.desc}}"]],["div",{"style":"display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px"},[["sc-for",{"list":"{{cur.gets}}","as":"g"},[["span",{"style":"padding: 8px 15px; border: 1px solid #3A3A3A; border-radius: 999px; font-size: 14px"},["{{g}}"]]]],["span",{"style":"margin-left: 8px; font-size: 14px; color: #9A9A9A"},["{{cur.time}}"]]]]]]]]]]]]]],["section",{"id":"clients","class":"panel","aria-label":"클라이언트","style":"padding: 40px 0 44px; display: flex; flex-direction: column; gap: 28px"},[["div",{"class":"label","style":"padding: 0 var(--gut)"},["Clients"]],["div",{"class":"band"},[["div",{"class":"bandtrack"},[["sc-for",{"list":"{{clientRows}}","as":"g"},[["div",{"aria-hidden":"{{g.hidden}}","style":"display: flex; flex: none"},[["sc-for",{"list":"{{g.items}}","as":"c"},[["span",{"style":"flex: none; height: 72px; margin-right: 64px; display: flex; align-items: center; white-space: nowrap; font-size: 24px; font-weight: 500; letter-spacing: -0.03em; color: #BDBDBD"},["{{c}}"]]]]]]]]]]]]]],["section",{"id":"faq","class":"panel","style":"display: flex; flex-wrap: wrap; gap: 48px"},[["div",{"style":"flex: 1 1 300px; display: flex; flex-direction: column; gap: 40px"},[["div",{"class":"label"},["FAQ"]],["h2",{"class":"h"},["자주 묻는",["br",{},[]],"질문."]]]],["div",{"style":"flex: 2 1 560px; border-top: 1px solid var(--line)"},[["sc-for",{"list":"{{faqs}}","as":"f"},[["div",{"style":"border-bottom: 1px solid var(--line)"},[["button",{"class":"btn","onClick":"{{f.toggle}}","aria-expanded":"{{f.exp}}","style":"width: 100%; min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; font-size: 19px; letter-spacing: -0.02em"},[["span",{},["{{f.q}}"]],["span",{"aria-hidden":"true","style":"font-family: 'Inter Tight', sans-serif; font-size: 24px; color: var(--sub)"},["{{f.sign}}"]]]],["sc-if",{"value":"{{f.open}}"},[["p",{"style":"margin: 0; padding: 0 0 26px; max-width: 640px; font-size: 15px; line-height: 1.8; color: var(--sub)"},["{{f.a}}"]]]]]]]]]]]],["section",{"id":"contact","class":"panel","style":"display: flex; flex-wrap: wrap; gap: 48px"},[["div",{"style":"flex: 1 1 320px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px"},[["div",{"class":"label","style":"color: var(--invfg)"},["Contact"]],["div",{"style":"display: flex; flex-direction: column; gap: 18px"},[["h2",{"class":"h"},["같이 만들어요_"]],["p",{"class":"p","style":"color: inherit; opacity: .65"},["영상 종류, 예산, 일정만 알려주셔도 충분해요."]],["a",{"href":"mailto:cue@veddist.com","style":"font-family: 'Inter Tight', sans-serif; font-size: 20px"},["cue@veddist.com"]],["span",{"style":"font-size: 15px; opacity: .65"},["010 2930 4619 · 서울특별시 성동구 뚝섬로13길 38"]]]]]],["div",{"style":"flex: 2 1 520px; min-width: 0"},[["sc-if",{"value":"{{sent}}"},[["div",{"style":"border-radius: 28px; padding: 48px; background: rgba(127,127,127,0.12); display: flex; flex-direction: column; gap: 12px"},[["span",{"style":"font-family: 'Inter Tight', sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -0.03em"},["Thank you_"]],["span",{"style":"font-size: 16px; opacity: .7"},["문의가 접수됐어요. 확인 후 메일로 연락드릴게요."]],["button",{"class":"btn","onClick":"{{reset}}","style":"align-self: flex-start; min-height: 44px; padding: 0 20px; margin-top: 12px; border: 1px solid currentColor; border-radius: 999px; font-size: 14px"},["다시 작성하기"]]]]]],["sc-if",{"value":"{{notSent}}"},[["div",{"style":"display: flex; flex-direction: column; gap: 22px"},[["div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px"},[["label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 13px; opacity: .85"},["이름 · 회사",["input",{"type":"text","placeholder":"홍길동 / 브랜드명","style":"min-height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: rgba(127,127,127,0.14); color: inherit; font-size: 15px"},[]]]],["label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 13px; opacity: .85"},["연락처",["input",{"type":"tel","placeholder":"010-0000-0000","style":"min-height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: rgba(127,127,127,0.14); color: inherit; font-size: 15px"},[]]]],["label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 13px; opacity: .85"},["이메일",["input",{"type":"email","placeholder":"name@company.com","style":"min-height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: rgba(127,127,127,0.14); color: inherit; font-size: 15px"},[]]]],["label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 13px; opacity: .85"},["희망 납품일",["input",{"type":"date","style":"min-height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: rgba(127,127,127,0.14); color: inherit; font-size: 15px"},[]]]]]],["fieldset",{"style":"border: 0; margin: 0; padding: 0"},[["legend",{"style":"padding: 0; margin-bottom: 12px; font-size: 13px; opacity: .85"},["영상 종류 (여러 개 선택)"]],["div",{"style":"display: flex; flex-wrap: wrap; gap: 8px"},[["sc-for",{"list":"{{kinds}}","as":"k"},[["button",{"class":"btn","onClick":"{{k.pick}}","aria-pressed":"{{k.on}}","style":"min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: {{k.fg}}; font-size: 14px"},["{{k.label}}"]]]]]]]],["label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 13px; opacity: .85"},["내용",["textarea",{"rows":"4","placeholder":"제품·브랜드 소개, 원하는 분위기, 예산, 참고 영상 링크","style":"padding: 16px 18px; border: 0; border-radius: 16px; background: rgba(127,127,127,0.14); color: inherit; font-size: 15px; resize: vertical"},[]]]],["button",{"class":"btn","onClick":"{{send}}","style":"align-self: flex-start; min-height: 54px; padding: 0 32px; border-radius: 999px; background: var(--invfg); color: var(--invbg); font-size: 15px; font-weight: 500"},["문의 보내기"]]]]]]]]]],["footer",{"class":"panel","style":"display: flex; flex-direction: column; gap: 24px; padding-bottom: 28px"},[["span",{"class":"foil","style":"font-family: 'Outfit', sans-serif; font-weight: 500; font-size: clamp(80px, 18vw, 300px); line-height: 0.85; letter-spacing: -0.01em"},["VEDDIST"]],["div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--sub)"},[["span",{},["© 2027 VEDDIST · studio_"]],["span",{},["박원일 PD · cue@veddist.com"]]]]]]]]]]];
+const __PROPS__ = {"grain":0.1};
+// Minimal runtime for the board's template: {{holes}}, <sc-for>, <sc-if>, refs and events, on top of Preact.
+const { h, render: __render, Component: __PC } = preact;
+const __BOOL = new Set(['autoplay', 'muted', 'loop', 'playsinline', 'controls', 'disabled', 'checked', 'hidden', 'required', 'open', 'selected', 'multiple', 'readonly', 'novalidate', 'async', 'defer']);
+const __HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+function __lit(expr) {
+  if (expr === 'true') return true;
+  if (expr === 'false') return false;
+  if (expr === 'null') return null;
+  if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+  const m = expr.match(/^(['"])(.*)\1$/);
+  if (m) return m[2];
+  return undefined;
+}
+function __get(expr, scope) {
+  const l = __lit(expr);
+  if (l !== undefined || expr === 'undefined') return l;
+  const parts = expr.split('.');
+  let cur;
+  for (let i = scope.length - 1; i >= 0; i--) { if (scope[i] && parts[0] in Object(scope[i])) { cur = scope[i][parts[0]]; break; } }
+  for (let i = 1; i < parts.length && cur != null; i++) cur = cur[parts[i]];
+  return cur;
+}
+function __val(str, scope) {
+  const m = str.match(/^\{\{\s*([^}]*?)\s*\}\}$/);
+  if (m) return __get(m[1], scope);
+  if (!str.includes('{{')) return str;
+  return str.replace(__HOLE, (_, e) => { const v = __get(e, scope); return v == null ? '' : String(v); });
+}
+function __build(node, scope) {
+  if (typeof node === 'string') return __val(node, scope);
+  const [tag, attrs, kids] = node;
+  if (tag === 'sc-for') {
+    const list = __get(attrs.list.replace(/^\{\{\s*|\s*\}\}$/g, ''), scope) || [];
+    const as = attrs.as || 'item';
+    const out = [];
+    Array.from(list).forEach((item, index) => {
+      const s = scope.concat([{ [as]: item, index }]);
+      for (const k of kids) out.push(__build(k, s));
+    });
+    return out;
+  }
+  if (tag === 'sc-if') {
+    const v = __val(attrs.value, scope);
+    return v && v !== 'false' ? kids.map((k) => __build(k, scope)) : null;
+  }
+  const p = {};
+  for (const [k, raw] of Object.entries(attrs)) {
+    let v = __val(raw, scope);
+    if (__BOOL.has(k.toLowerCase()) && raw === '') v = true;
+    if (k === 'ref') { if (typeof v === 'function') p.ref = v; continue; }
+    if (/^on[A-Z]/.test(k)) { if (typeof v === 'function') p[k] = v; continue; }
+    if (k === 'class') { p.class = v; continue; }
+    p[k] = v;
+  }
+  return h(tag, p, kids.map((k) => __build(k, scope)));
+}
+class DCLogic extends __PC {
+  constructor(props) { super(props); }
+  renderVals() { return {}; }
+  render() {
+    const vals = this.renderVals() || {};
+    return h('div', { style: 'display: contents' }, __TREE__.map((n) => __build(n, [vals])));
+  }
+}
+function __mount(C) { __render(h(C, __PROPS__), document.getElementById('app')); }
+
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { pstep: 0, toast: false, menu: false, sel: -1, faq: 0, kinds: {}, sent: false, idx: 0, liked: {}, sound: false, cat: '전체', more: false, rcat: 'AI 광고' };
+    this.angle = 0; this.auto = -0.004; this.vel = this.auto; this.dragging = false; this.moved = 0;
+    this.reelN = 12; this.reelHover = false;
+    this.cylRef = (el) => { this.cyl = el; };
+    this.rootRef = (el) => { this.root = el; };
+    this.pctRef = (el) => { this.pct = el; };
+    this.camRef = (el) => { this.cam = el; };
+    this.procRef = (el) => { this.proc = el; };
+    this.ptextRef = (el) => { this.ptext = el; };
+    this.railRef = (el) => { this.rail = el; };
+    this.goStep = (i) => {
+      const box = this.proc; if (!box) return;
+      const vh = window.innerHeight || 800;
+      const top = box.getBoundingClientRect().top + (window.scrollY || 0);
+      window.scrollTo({ top: top + (i / 6) * (box.offsetHeight - vh) + 2, behavior: 'smooth' });
+    };
+    this.procFx = () => {
+      const box = this.proc; if (!box) return;
+      const stick = box.firstElementChild; if (!stick) return;
+      const cl = (x) => Math.min(1, Math.max(0, x));
+      const vh = window.innerHeight || 800;
+      const r = box.getBoundingClientRect();
+      const target = cl(-r.top / Math.max(1, r.height - vh)) * 6;
+      this.wf = (this.wf == null) ? target : this.wf + (target - this.wf) * 0.1;
+      if (this.rail) this.rail.style.height = (this.wf / 6 * 100).toFixed(2) + '%';
+      const act = Math.round(Math.min(6, Math.max(0, this.wf)));
+      if (act !== this.state.pstep) {
+        this.setState({ pstep: act });
+        if (this.ptext && this.ptext.animate) this.ptext.animate([{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
+    };
+    this.barTRef = (el) => { this.barT = el; };
+    this.barBRef = (el) => { this.barB = el; };
+    this.introRef = (el) => { this.intro = el; };
+    this.heroTextRef = (el) => { this.heroText = el; };
+    this.introDone = false;
+    this.runIntro = (t) => {
+      const e = t - this.t0;
+      const cl = (x) => Math.min(1, Math.max(0, x));
+      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const seg = (a, b) => io(cl((e - a) / (b - a)));
+      let bar = 50;
+      if (e < 900) bar = 50;
+      else if (e < 1700) bar = 50 - 39 * seg(900, 1700);
+      else if (e < 2400) bar = 11;
+      else bar = 11 - 11 * seg(2400, 3100);
+      if (this.barT) this.barT.style.height = bar + 'vh';
+      if (this.barB) this.barB.style.height = bar + 'vh';
+      if (this.intro) this.intro.style.opacity = (1 - seg(700, 1150)).toFixed(3);
+      const c = seg(1000, 3600);
+      if (this.cam) this.cam.style.transform = 'translateZ(' + (-120 - 520 * c).toFixed(1) + 'px) rotateX(' + (22 * (1 - c)).toFixed(2) + 'deg)';
+      this.introSpin = 80 * (1 - c);
+      const h = seg(2600, 3400);
+      if (this.heroText) { this.heroText.style.opacity = h.toFixed(3); this.heroText.style.transform = 'translateY(' + (24 * (1 - h)).toFixed(1) + 'px)'; }
+      if (e > 3700) {
+        this.introDone = true; this.introSpin = 0;
+        if (this.barT) this.barT.style.display = 'none';
+        if (this.barB) this.barB.style.display = 'none';
+        if (this.intro) this.intro.style.display = 'none';
+      }
+    };
+    this.reelRef = (el) => { this.reel = el; };
+    this.onMove = (e) => {
+      if (!this.dragging) return;
+      const dx = e.clientX - this.lastX; this.lastX = e.clientX; this.moved += Math.abs(dx);
+      const now = performance.now(); const dt = Math.max(1, now - this.lastT); this.lastT = now;
+      const d = dx * 0.18; this.angle += d; this.vel = d / dt;
+    };
+    this.onUp = () => { this.dragging = false; window.removeEventListener('pointermove', this.onMove); window.removeEventListener('pointerup', this.onUp); };
+    this.down = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      this.dragging = true; this.moved = 0; this.lastX = e.clientX; this.lastT = performance.now(); this.vel = 0;
+      window.addEventListener('pointermove', this.onMove); window.addEventListener('pointerup', this.onUp);
+    };
+    this.wheel = (e) => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return; this.angle -= d * 0.12; this.vel = 0;
+    };
+    this.onReel = () => {
+      if (!this.reel) return;
+      const i = Math.round(this.reel.scrollTop / Math.max(1, this.reel.clientHeight));
+      if (i !== this.state.idx) this.setState({ idx: i });
+    };
+    this.goReel = (i) => {
+      if (!this.reel) return;
+      const n = ((i % this.reelN) + this.reelN) % this.reelN;
+      this.reel.scrollTo({ top: n * this.reel.clientHeight, behavior: 'smooth' });
+      this.setState({ idx: n });
+    };
+    this.reelFx = () => {
+      if (!this.reel) return;
+      const box = this.reel.getBoundingClientRect();
+      const seen = box.bottom > 80 && box.top < (window.innerHeight || 800) - 80;
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.reel.querySelectorAll('video[data-reel]').forEach((v) => {
+        const slide = v.closest('[data-slide]');
+        const on = slide && Number(slide.getAttribute('data-slide')) === this.state.idx;
+        v.muted = !this.state.sound;
+        if (on && seen && !still) {
+          if (v.ended || v.currentTime >= 5) { v.pause(); v.currentTime = 0; this.goReel(this.state.idx + 1); return; }
+          if (v.paused) v.play().catch(() => { if (this.state.sound) this.setState({ sound: false }); });
+        } else if (!v.paused) v.pause();
+        if (!on && v.currentTime > 0) v.currentTime = 0;
+        const bar = slide && slide.querySelector('[data-reelbar]');
+        if (bar && v.duration) bar.style.width = (Math.min(1, v.currentTime / Math.min(5, v.duration)) * 100).toFixed(1) + '%';
+      });
+    };
+    this.reelEnter = () => { this.reelHover = true; };
+    this.reelLeave = () => { this.reelHover = false; };
+    this.fx = () => {
+      if (!this.root) return;
+      const vh = window.innerHeight || 800;
+      const ease = (x) => 1 - Math.pow(1 - x, 3);
+      const cl = (x) => Math.min(1, Math.max(0, x));
+      this.root.querySelectorAll('.panel').forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const e = ease(cl((vh - r.top) / (vh * 0.55)));
+        c.style.opacity = (0.35 + 0.65 * e).toFixed(3);
+        c.style.transform = 'translateY(' + ((1 - e) * 80).toFixed(1) + 'px) scale(' + (0.94 + 0.06 * e).toFixed(4) + ')';
+      });
+      const ct = this.root.querySelector('#contact');
+      if (ct && ct.getBoundingClientRect().top < vh * 0.8) this.seenContact = true;
+      const secs = (performance.now() - (this.t0 || performance.now())) / 1000;
+      if (!this.toastShown && secs >= 30 && !this.state.menu && !this.seenContact) {
+        this.toastShown = true;
+        this.setState({ toast: true });
+        this.toastTimer = setTimeout(() => { if (!this.toastHover) this.setState({ toast: false }); else this.toastLate = true; }, 9000);
+      }
+      if (this.pct) {
+        const d = document.documentElement;
+        const max = Math.max(1, d.scrollHeight - vh);
+        const f = Math.floor(Math.max(0, (performance.now() - (this.t0 || performance.now())) / 1000) * 24);
+        const pad = (n) => String(n).padStart(2, '0');
+        this.pct.textContent = pad(Math.floor(f / 1440)) + ':' + pad(Math.floor(f / 24) % 60) + ':' + pad(f % 24);
+      }
+    };
+  }
+  componentDidMount() {
+    let last = performance.now();
+    const tick = (t) => {
+      const dt = Math.min(48, Math.max(0, t - last)); last = t;
+      if (!this.dragging) {
+        const hover = this.cyl && this.cyl.matches(':hover');
+        const target = (hover || this.state.sel >= 0) ? 0 : this.auto;
+        this.vel += (target - this.vel) * Math.min(1, dt * 0.0035);
+        this.angle += this.vel * dt;
+      }
+      if (!this.introDone) this.runIntro(t);
+      if (this.cyl) this.cyl.style.transform = 'rotateY(' + (this.angle + (this.introSpin || 0)) + 'deg)';
+      this.fx();
+      this.procFx(t);
+      this.reelFx();
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.t0 = performance.now();
+    this.raf = requestAnimationFrame(tick);
+    this.glideStop = () => { if (this.glideRaf) { cancelAnimationFrame(this.glideRaf); this.glideRaf = 0; } };
+    this.onAnchor = (ev) => {
+      const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a || !this.root) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id ? this.root.querySelector('#' + id) : null;
+      if (!el) return;
+      ev.preventDefault();
+      this.glideStop();
+      const start = window.scrollY || document.documentElement.scrollTop;
+      const end = Math.max(0, el.getBoundingClientRect().top + start - (id === 'top' ? 200 : 72));
+      const dist = end - start;
+      const dur = Math.min(1500, Math.max(800, Math.abs(dist) * 0.35));
+      const t1 = performance.now();
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const step = (now) => {
+        const p = Math.min(1, (now - t1) / dur);
+        window.scrollTo(0, start + dist * ease(p));
+        this.glideRaf = p < 1 ? requestAnimationFrame(step) : 0;
+      };
+      this.glideRaf = requestAnimationFrame(step);
+    };
+    if (this.root) this.root.addEventListener('click', this.onAnchor);
+    window.addEventListener('wheel', this.glideStop, { passive: true });
+    window.addEventListener('touchstart', this.glideStop, { passive: true });
+    this.reelTimer = setInterval(() => { if (!this.reelHover && !this.reelPlaying) this.goReel(this.state.idx + 1); }, 5000);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf); clearInterval(this.reelTimer); clearTimeout(this.toastTimer); this.onUp();
+    if (this.glideStop) this.glideStop();
+    if (this.root) this.root.removeEventListener('click', this.onAnchor);
+    window.removeEventListener('wheel', this.glideStop); window.removeEventListener('touchstart', this.glideStop);
+  }
+  renderVals() {
+    const t = {
+      bg: '#0A0A0A', panel: '#0A0A0A', panel2: '#1A1A1A', fg: '#EDEDEB', sub: '#9A9A9A', line: '#2A2A2A',
+      ink: '#A6A6A6', shine: '#F4F4F2', invbg: '#0A0A0A', invfg: '#EDEDEB',
+      glass: 'linear-gradient(135deg, rgba(40,40,40,0.72), rgba(20,20,20,0.6))', glassfg: '#EDEDEB', glassline: 'rgba(255,255,255,0.08)', glassbd: 'rgba(130,130,128,0.6)', glasssub: '#A6A6A6'
+    };
+    const pics = {"live1": "media/2e1f90f09b244912c0b9f44f983bd165.jpg", "live2": "media/10ed52e1149f33c4eb3a2f6a6465783a.jpg", "6Ta5-IEpm5E": "media/1b6b2d6a754a4f1e22e259ee74ea15a6.jpg", "BFcaF6A76yk": "media/8464282cec981ae16598d687f38a5c07.jpg", "BQ_aZR6wd7Q": "media/3829f43534d7f2a9721c3050bbe6a37c.jpg", "BWFt7rdULkk": "media/9279f9969fb90664f1aba3745b742c90.jpg", "C3Mmcdx9yzk": "media/44611db938df1474ddc08a1e2bbb2d8a.jpg", "C6QSd6gY5es": "media/726673c0380083af528299b527d930e9.jpg", "G4BXzd7ZmZQ": "media/c37b4c66d656a065fd43cab18cbae374.jpg", "GEjeynQFdU0": "media/1bc0c821480d2028ae60f887b619419a.jpg", "GTKqdUZtxu8": "media/f2da2c0452703f978c29bb2c11cd7890.jpg", "I6zCwAPPkbY": "media/798d1963853f2230bccc652e01216416.jpg", "KYHiN8c7YpA": "media/f15e4468c8b317a204ba583b53f9c0c5.jpg", "Lr9Ucn945-A": "media/c0c9f0625611123ca01d07ba38eb0f6d.jpg", "Ml6P89CUc_o": "media/108f0d39be9ca07899feee26b0911553.jpg", "P2cUVu7C304": "media/34dc583996305162cc1a28bd24cbbae7.jpg", "PTSzWBhB_u8": "media/d37cca7b4cfe6b9edc53d78b4f50efc9.jpg", "PoTneVtuc0o": "media/c10004b1bd86ebb95ae63fc073bec243.jpg", "PzBHqdxM0d0": "media/75bf8972e9bdf435142b872f95b2ef99.jpg", "QoBmqwDFfxI": "media/268ba7f5fa364b872a053665ffeb7e87.jpg", "R0UEWRp-IcQ": "media/e2260263cd8af3514c12168cefcce9c3.jpg", "SLD4dITucNk": "media/bc21b1d1cd4ff57e176f84a450a9d002.jpg", "TVggxkkka2E": "media/49cd54c963bfa77bcb622033fc78bf56.jpg", "UfvTq7pDkHI": "media/314f7f5d4bafc0516fb92296bbb9a514.jpg", "W94ka3eF6z0": "media/6e25155fc1053b1ab2c3dc6ad2b1836d.jpg", "YPHGFmtYpYE": "media/c09dcfe2226ddb38fbc026a77d11cd09.jpg", "cRkwSuNh8mg": "media/eb6e4fd20708e4c038dd4547afca4e48.jpg", "dlVsgq5Md1k": "media/82f5393fe8c29458c980fbda5a5db12c.jpg", "g8dC_hNTyjw": "media/5c8e1ce02bf6c64b9120faf7665ce9ce.jpg", "gLqwwuUM_ks": "media/7f27336121216a5c827618d5ab673cac.jpg", "jIWMC6ECHP0": "media/4f49d09de25bfa0a3d87d17dd33d75f5.jpg", "kEjC4zEmpMk": "media/e09089d442d05a8df7acff33106c43b4.jpg", "m4a4pASkKo0": "media/f4c9d43ffdff0c224bfd477c5ff60b71.jpg", "pk1ltv9jwKk": "media/f44a5affc635607fba22c08129dcbc0d.jpg", "qiByL_t0oNw": "media/3bef25e16281aa25845445a14ba7c4dc.jpg", "r4YY0eRoxPw": "media/c71c84dd833f19ddbb67ad56abc0a92a.jpg", "sm5UXpCXW0o": "media/49b7e4d5da88f2d1b4594997480d0e12.jpg", "tGO9Cnyasig": "media/1d06db4b80b876afaad20dba5bf61dcb.jpg", "ua91LjdVpyM": "media/16dbfe9be330278a594c5c6182f64c08.jpg", "us-UsJmiBRE": "media/3b0798ba3cfc6b759fb7239b692abedc.jpg", "vgiJJScDXOU": "media/4d24f8e300ccf986e211e04a310a60d1.jpg", "yYwrgVm3NLw": "media/9a2123b425ea0e8d1ca63c39e07a419a.jpg", "zXrkaDee9tc": "media/e857e0ead2e6d8aa7d56cb2e270f54b8.jpg", "zmqK2uvFAr0": "media/07c5655e63471740cac1f620da2ea6d3.jpg", "delsey": "media/5424518e1451a1efd59d0b2fbff2d9cd.jpg", "a01": "media/e84afc2c8d60b4d9bb2cdec62832fe63.jpg", "a02": "media/9787c7791041c44da6c07a18f6459daa.jpg", "a03": "media/7a2f25ed3cde0c6bb13a256d12416a84.jpg", "a04": "media/32fc2b27574fec58415ad895a53f2bad.jpg", "a05": "media/67f44d2f6452cb8c6f7461c6b59c720f.jpg", "a06": "media/e73c8e0601fe215821faa2a12c8c3d78.jpg", "a07": "media/d54acb8b9400912f2916dc93d75fb103.jpg", "a08": "media/eddf18701fbd69b81ec43af7b9e4449a.jpg", "a09": "media/9816f2af388e5fa3e99b4a204f9d4e5c.jpg", "a10": "media/13f0dbd745aa7a99189c6169e41ad4e2.jpg", "a11": "media/c736482163d87337e2301b652eb5c836.jpg", "a12": "media/df3928cf8b1762a429050a0dd597253b.jpg", "a13": "media/1fb35de6fdd6e650c1f2810519755303.jpg", "a14": "media/9623d51bc98e9a026e923253e123e6b7.jpg", "a15": "media/0613a5ed05d5b5d65a2117c09106929c.jpg", "a16": "media/4dd5501ddb4a4fe68e38455e21bc4c0e.jpg", "a17": "media/452f7b71db7bc1f714b19e48234204d8.jpg", "a18": "media/44cc4d27f3e8d784a30bee8879682db1.jpg", "a19": "media/bd22dd1621c0e0e6e4c2ef66bf9966f0.jpg", "tQrERXEwuCk": "media/292923585b46b18a0fe23d9182164121.jpg", "9tjzTxVUJ3M": "media/b0b2c8f2b588b0ba0b2fc415d5107a14.jpg", "sr0HCkBZ__Q": "media/5779736d435b5ea4527059a5b3e6468a.jpg", "NBIseoCsXqg": "media/b80923d4b2be019bd5c5d8131cf6b562.jpg"};
+    const tones = ['#1C1C1C', '#242424', '#181818', '#2A2A2A', '#202020', '#262626'];
+    const clips = {"BFcaF6A76yk": "media/b9ae1cb29a925aa19a33e87b9e17dbd6.mp4", "BQ_aZR6wd7Q": "media/624b3199d46f7861a64476597da662f2.mp4", "BWFt7rdULkk": "media/c1c3e4739adee4837e1d0e0354a8d281.mp4", "C3Mmcdx9yzk": "media/557fed79f3546a2f2d5f7f4df2636658.mp4", "C6QSd6gY5es": "media/527a8c3b88dbfcae0ff32427ebdb11db.mp4", "G4BXzd7ZmZQ": "media/02d093e4f0012dfaa57938a255471f57.mp4", "GEjeynQFdU0": "media/0c0fc13e26a5e5c67b367baed2415ffb.mp4", "GTKqdUZtxu8": "media/fe3b46e269c83abddb2f7eff9344381f.mp4", "I6zCwAPPkbY": "media/cc2c535f5772313f7178bc1861dca1aa.mp4", "KYHiN8c7YpA": "media/d0b92e0279a98673dc5ec9ef0c750d04.mp4", "Lr9Ucn945-A": "media/cd23ca95a1fbd03452b4f8b36a787595.mp4", "Ml6P89CUc_o": "media/54bd3f147e9fbfe12d5845a4249ff2d7.mp4", "PTSzWBhB_u8": "media/45aa1af448a61d788ba43ac0749fc111.mp4", "PoTneVtuc0o": "media/9373b650ca7ebe4eaafdc9b5cb3cd718.mp4", "QoBmqwDFfxI": "media/f492165356faccfc5d42bded3b6c7919.mp4", "R0UEWRp-IcQ": "media/8f2495c2c4e2099a5973c7a6f7c4d9c2.mp4", "SLD4dITucNk": "media/c67cf59e3fd1d898b00ff6a34143b8cd.mp4", "TVggxkkka2E": "media/9288dbbd89342b978808e22e68ddfa4f.mp4", "UfvTq7pDkHI": "media/7d344af7139b475968815c326c4fbfea.mp4", "W94ka3eF6z0": "media/8166fc15a85721e547e1bdd758b4c492.mp4", "YPHGFmtYpYE": "media/15cb7394c5da918351735f3c5cbcd8ae.mp4", "cRkwSuNh8mg": "media/068fed7cc124b33104b3c1df7b4bd26f.mp4", "dlVsgq5Md1k": "media/de4d2889bdd534d81a5977c523e7b8eb.mp4", "g8dC_hNTyjw": "media/6213ff759c4878545bd203f502e7fa26.mp4", "gLqwwuUM_ks": "media/1a8076565aefb00245d84ba2fcbcb73a.mp4", "jIWMC6ECHP0": "media/4f5308f8b6af1b0f31d0f103505bc92d.mp4", "kEjC4zEmpMk": "media/2a31b9d10c29fab824af108738d3881e.mp4", "pk1ltv9jwKk": "media/ec8718209521d58b686d97c4a2685b81.mp4", "qiByL_t0oNw": "media/7df000f849acc36044825380b5b3d0d4.mp4", "r4YY0eRoxPw": "media/32fcbb9a3758b1621ce1c1f75173db44.mp4", "sm5UXpCXW0o": "media/83e7a162193937291715b21fab78fdb6.mp4", "tGO9Cnyasig": "media/cd341f4b2f604980dee34b6fede1402e.mp4", "ua91LjdVpyM": "media/eba8130ab2a7e35b5bead70d465b3de4.mp4", "us-UsJmiBRE": "media/697e79ea9f6eaccafbd9897ef2afdf6c.mp4", "vgiJJScDXOU": "media/793e3fb484e07d800886497c5667bb5d.mp4", "yYwrgVm3NLw": "media/f91252a076cb7be48d6b392b95076fc1.mp4", "zXrkaDee9tc": "media/78dd0272faece4193952e381d3465d19.mp4", "zmqK2uvFAr0": "media/efbe4dff490a23629e73075613823093.mp4", "P2cUVu7C304": "media/f80049fa6c99b9c2864c0d7502c55aca.mp4", "m4a4pASkKo0": "media/655d174d5e65791676b813407c1195e3.mp4", "6Ta5-IEpm5E": "media/864f739bdd65b4829647e4958eada203.mp4", "PzBHqdxM0d0": "media/9a0fd61dbbf5d6eeda54a4ae53a064d7.mp4", "tQrERXEwuCk": "media/b3d9b31baa393734bf23ddb5fe97ae49.mp4", "9tjzTxVUJ3M": "media/60921edd9926bf0fd52c1791ee3a459a.mp4", "sr0HCkBZ__Q": "media/5fa6f01fee39af31e0798bb0e565aa2d.mp4", "NBIseoCsXqg": "media/d6dcfc4af91eea00e5ea86b7bce4bd87.mp4", "a01": "media/d34fcb5e7793d2738812e6c5f39d62d3.mp4", "a02": "media/b465cac623a41cac869a544d9321c0f5.mp4", "a03": "media/05b7dbff4f88916cb13cc2b058812b7e.mp4", "a19": "media/4a19d8c53860f259cd022631d926588c.mp4", "a04": "media/1903b615287c1b342ddc4da0e8f7721c.mp4", "a05": "media/78a00853972750014e7955c14fa7953b.mp4", "a06": "media/92e42988cec6a01e1a5f02907fe3b9b3.mp4", "a07": "media/0aec9b03808ccd6788d1e602be7144bb.mp4", "a08": "media/05480e146e48e5732f0f0bf8d58de916.mp4", "a09": "media/f08879cefab0814afbe48ae961ded6b9.mp4", "a10": "media/cbb50ba8bdabd2bc91196ffd5a19d6ee.mp4", "a11": "media/7a62e48400720283e5277efacf591293.mp4", "a12": "media/5af5b2aa8029ae81393739466281e2cb.mp4", "a13": "media/eed3506d717e9486717769bddbb98159.mp4", "a14": "media/072c78896b28ceb130484d9b6a316daf.mp4", "a15": "media/d7a709f63e6a72840808fd57712e7db5.mp4", "a16": "media/edb0a6c5bc98963c402453f36e7919ce.mp4", "a17": "media/e27f72eaed8afa19d330448e6054d636.mp4", "a18": "media/174eedc34e0b4ad9df6ee108f9eab8bf.mp4"};
+    const list = [
+      ["KEL", "KEL 올스타전 하이라이트", "홍보 · 행사", "tQrERXEwuCk", "https://youtu.be/tQrERXEwuCk"],
+      ["KEL", "KEL 어워즈 하이라이트", "홍보 · 행사", "9tjzTxVUJ3M", "https://youtu.be/9tjzTxVUJ3M"],
+      ["시매쓰", "시매쓰 목동 설명회 스케치", "홍보 · 행사", "sr0HCkBZ__Q", "https://youtu.be/sr0HCkBZ__Q"],
+      ["KBC", "KBC WFC2026 스케치", "홍보 · 행사", "NBIseoCsXqg", "https://youtu.be/NBIseoCsXqg"],
+      ["롯데홈쇼핑", "롯데홈쇼핑 AI 브랜드필름", "AI 영상", "a01", "https://youtu.be/iH3tgLGQ8Mw"],
+      ["롯데홈쇼핑", "롯데홈쇼핑 AI 브랜드필름 60초", "AI 영상", "a02", ""],
+      ["롯데홈쇼핑", "롯데홈쇼핑 AI 제품 연출", "AI 영상", "a03", ""],
+      ["DELSEY", "델시 파리 여행 브랜드필름", "AI 영상", "delsey", ""],
+      ["데누아", "데누아 캡슐세제 AI 광고", "AI 영상", "a04", ""],
+      ["데누아", "데누아 캡슐세제 AI 광고", "AI 영상", "a05", ""],
+      ["데누아", "데누아 캡슐세제 AI 광고", "AI 영상", "a06", ""],
+      ["데누아", "데누아 캡슐세제 AI 광고", "AI 영상", "a07", ""],
+      ["데누아", "데누아 얼룩제거제 AI 광고", "AI 영상", "a08", ""],
+      ["데누아", "데누아 룸 & 패브릭 AI 광고", "AI 영상", "a09", ""],
+      ["데누아", "데누아 룸 & 패브릭 AI 광고", "AI 영상", "a10", ""],
+      ["데누아", "데누아 룸 & 패브릭 AI 광고", "AI 영상", "a11", ""],
+      ["팜올로지", "스킨리셋드롭 AI 광고", "AI 영상", "a12", ""],
+      ["팜올로지", "스킨리셋드롭 AI 광고", "AI 영상", "a13", ""],
+      ["팜올로지", "스킨리셋드롭 AI 광고", "AI 영상", "a14", ""],
+      ["제트바", "제트바 AI 광고", "AI 영상", "a15", ""],
+      ["제트바", "제트바 AI 광고", "AI 영상", "a16", ""],
+      ["제트바", "제트바 AI 광고", "AI 영상", "a17", ""],
+      ["이태리 정미소", "이태리 정미소 AI 광고", "AI 영상", "a18", ""],
+      ["유니바이오", "온테라88 AI 광고", "AI 영상", "a19", ""],
+      ["로와이드", "로와이드 브랜드필름", "AI 영상", "lowide", ""],
+      ["한국관광공사", "한국관광공사 K-드라마 여행 숏폼", "숏폼", "pk1ltv9jwKk", "https://youtube.com/shorts/pk1ltv9jwKk"],
+      ["지그재그", "지그재그 10주년 릴스", "숏폼", "P2cUVu7C304", "https://youtube.com/shorts/P2cUVu7C304"],
+      ["서울시", "서울 브릿지워크 스케치", "홍보 · 행사", "YPHGFmtYpYE", "https://youtu.be/YPHGFmtYpYE"],
+      ["라운드랩", "라운드랩 글로벌 셀럽 팝업 스케치", "홍보 · 행사", "zmqK2uvFAr0", "https://youtu.be/zmqK2uvFAr0"],
+      ["신한은행", "신한은행 ‘뛰어요’ 런칭 릴스", "숏폼", "m4a4pASkKo0", "https://youtube.com/shorts/m4a4pASkKo0"],
+      ["퍼퓸갤러리", "퍼퓸갤러리 브랜드 스케치", "홍보 · 행사", "C3Mmcdx9yzk", "https://youtu.be/C3Mmcdx9yzk"],
+      ["헤이즐로드", "헤이즐로드 부산시그널", "유튜브", "tGO9Cnyasig", "https://youtu.be/tGO9Cnyasig"],
+      ["티크", "티크 제형 · 모델 숏폼", "숏폼", "vgiJJScDXOU", "https://youtube.com/shorts/vgiJJScDXOU"],
+      ["문화체육관광부", "문화체육관광부 샤이니스타", "홍보 · 행사", "GEjeynQFdU0", "https://youtu.be/GEjeynQFdU0"],
+      ["그래송선미", "그래송선미 독립영화 토크쇼", "유튜브", "Ml6P89CUc_o", "https://youtu.be/Ml6P89CUc_o"],
+      ["지그재그", "지그재그 10주년 릴스", "숏폼", "cRkwSuNh8mg", "https://youtube.com/shorts/cRkwSuNh8mg"],
+      ["한국관광공사", "한국관광공사 김장 체험 숏폼", "숏폼", "C6QSd6gY5es", "https://youtube.com/shorts/C6QSd6gY5es"],
+      ["헤이즐로드", "헤이즐로드 서울 한달살기", "유튜브", "G4BXzd7ZmZQ", "https://youtu.be/G4BXzd7ZmZQ"],
+      ["프리티랩", "프리티랩 토크쇼형 광고", "브랜디드 · 광고", "dlVsgq5Md1k", "https://youtu.be/dlVsgq5Md1k"],
+      ["융하인리히", "융하인리히 공장 홍보영상", "홍보 · 행사", "TVggxkkka2E", "https://youtu.be/TVggxkkka2E"],
+      ["건강상회", "건강상회 대표 인터뷰", "브랜디드 · 광고", "PoTneVtuc0o", "https://youtu.be/PoTneVtuc0o"],
+      ["라운드랩", "라운드랩 글로벌 셀럽 팝업 스케치", "숏폼", "6Ta5-IEpm5E", "https://youtube.com/shorts/6Ta5-IEpm5E"],
+      ["푸드123", "울산막창 공장 홍보영상", "홍보 · 행사", "ua91LjdVpyM", "https://youtu.be/ua91LjdVpyM"],
+      ["올케어", "올케어 마늘즙 브랜디드 콘텐츠", "브랜디드 · 광고", "I6zCwAPPkbY", "https://youtu.be/I6zCwAPPkbY"],
+      ["한국관광공사", "한국관광공사 전주 여행 숏폼", "숏폼", "Lr9Ucn945-A", "https://youtube.com/shorts/Lr9Ucn945-A"],
+      ["헤이즐로드", "헤이즐로드 부산시그널", "유튜브", "BWFt7rdULkk", "https://youtu.be/BWFt7rdULkk"],
+      ["퍼퓸갤러리", "퍼퓸갤러리 브랜드 스케치", "홍보 · 행사", "GTKqdUZtxu8", "https://youtu.be/GTKqdUZtxu8"],
+      ["티크", "티크 제형 · 모델 숏폼", "숏폼", "qiByL_t0oNw", "https://youtube.com/shorts/qiByL_t0oNw"],
+      ["코리아약국", "코리아약국 감기약 소개", "유튜브", "UfvTq7pDkHI", "https://youtu.be/UfvTq7pDkHI"],
+      ["무림환경그룹", "무림환경그룹 42주년 기념 영상", "홍보 · 행사", "QoBmqwDFfxI", "https://youtu.be/QoBmqwDFfxI"],
+      ["르셀리끄 / 플로나", "르셀리끄 제형 영상", "숏폼", "W94ka3eF6z0", "https://youtube.com/shorts/W94ka3eF6z0"],
+      ["헤이즐로드", "헤이즐로드 서울 한달살기", "유튜브", "SLD4dITucNk", "https://youtu.be/SLD4dITucNk"],
+      ["서울예스병원", "서울예스병원 줄기세포 홍보영상", "홍보 · 행사", "BQ_aZR6wd7Q", "https://youtu.be/BQ_aZR6wd7Q"],
+      ["올케어", "올케어 마늘즙 브랜디드 콘텐츠", "브랜디드 · 광고", "sm5UXpCXW0o", "https://youtu.be/sm5UXpCXW0o"],
+      ["건강상회", "건강상회 시민 인터뷰", "숏폼", "jIWMC6ECHP0", "https://youtube.com/shorts/jIWMC6ECHP0"],
+      ["문화체육관광부", "충남문화페스티벌 스케치", "홍보 · 행사", "g8dC_hNTyjw", "https://youtu.be/g8dC_hNTyjw"],
+      ["헤이즐로드", "헤이즐로드 부산시그널", "유튜브", "R0UEWRp-IcQ", "https://youtu.be/R0UEWRp-IcQ"],
+      ["한국관광공사", "한국관광공사 호텔 숏폼", "숏폼", "us-UsJmiBRE", "https://youtube.com/shorts/us-UsJmiBRE"],
+      ["위드유이비인후과", "위드유이비인후과 건강 정보 콘텐츠", "유튜브", "BFcaF6A76yk", "https://youtu.be/BFcaF6A76yk"],
+      ["프리티랩", "프리티랩 토크쇼형 광고", "숏폼", "yYwrgVm3NLw", "https://youtube.com/shorts/yYwrgVm3NLw"],
+      ["Cats", "Cats 지게차 소개영상", "유튜브", "zXrkaDee9tc", "https://youtu.be/zXrkaDee9tc"],
+      ["올케어", "올케어 마늘즙 브랜디드 콘텐츠", "브랜디드 · 광고", "gLqwwuUM_ks", "https://youtu.be/gLqwwuUM_ks"],
+      ["루다법률사무소", "루다법률사무소 별제권 Q&A", "숏폼", "PzBHqdxM0d0", "https://youtube.com/shorts/PzBHqdxM0d0"],
+      ["헤이즐로드", "헤이즐로드 서울 한달살기", "유튜브", "r4YY0eRoxPw", "https://youtu.be/r4YY0eRoxPw"],
+      ["건강상회", "건강상회 시민 인터뷰", "숏폼", "kEjC4zEmpMk", "https://youtube.com/shorts/kEjC4zEmpMk"],
+      ["서울예스병원", "서울예스병원 건강 정보 콘텐츠", "유튜브", "KYHiN8c7YpA", "https://youtu.be/KYHiN8c7YpA"],
+      ["올케어", "올케어 마늘즙 숏폼 광고", "숏폼", "PTSzWBhB_u8", "https://youtube.com/shorts/PTSzWBhB_u8"],
+      ["지그재그 × 슬로우앤드", "지그재그 × 슬로우앤드 라이브", "라이브커머스", "live1", "https://www.shoplive.show/v1/player.html?ak=BjbQOJTkKTT7EEuMu9hL&ck=8f675958e022&replay=true"],
+      ["지그재그 × 블랙업", "지그재그 × 블랙업 라이브", "라이브커머스", "live2", "https://www.shoplive.show/v1/player.html?ak=BjbQOJTkKTT7EEuMu9hL&ck=274569a6311e&replay=true"]
+    ];
+    const descs = {"tQrERXEwuCk": "KEL 올스타전 현장의 열기와 주요 장면을 빠른 호흡으로 담은 행사 하이라이트예요.", "9tjzTxVUJ3M": "KEL 어워즈 시상식의 무대와 수상 순간을 정리한 행사 하이라이트예요.", "sr0HCkBZ__Q": "시매쓰 목동 설명회 현장 분위기를 짧게 담은 스케치 영상이에요.", "NBIseoCsXqg": "KBC WFC2026 행사장의 현장 분위기를 기록한 스케치 영상이에요.", "a01": "롯데홈쇼핑의 브랜드 메시지를 AI로 만든 장면들로 풀어낸 브랜드필름이에요.", "a02": "롯데홈쇼핑 AI 브랜드필름을 60초로 줄인 버전이에요.", "a03": "롯데홈쇼핑 판매 제품을 AI로 연출한 장면 영상이에요.", "delsey": "델시 여행 가방과 함께하는 파리 여행을 담은 브랜드필름이에요.", "lowide": "로와이드 브랜드를 소개하는 브랜드필름이에요.", "a04": "데누아 캡슐세제의 특징을 AI 장면으로 보여주는 세로형 광고예요.", "a05": "데누아 캡슐세제의 특징을 AI 장면으로 보여주는 세로형 광고예요.", "a06": "데누아 캡슐세제의 특징을 AI 장면으로 보여주는 세로형 광고예요.", "a07": "데누아 캡슐세제의 특징을 AI 장면으로 보여주는 세로형 광고예요.", "a08": "데누아 얼룩제거제의 세정력을 AI 장면으로 보여주는 세로형 광고예요.", "a09": "데누아 룸 & 패브릭 미스트를 AI 장면으로 소개하는 세로형 광고예요.", "a10": "데누아 룸 & 패브릭 미스트를 AI 장면으로 소개하는 세로형 광고예요.", "a11": "데누아 룸 & 패브릭 미스트를 AI 장면으로 소개하는 세로형 광고예요.", "a12": "팜올로지 스킨리셋드롭을 AI 장면으로 소개하는 세로형 광고예요.", "a13": "팜올로지 스킨리셋드롭을 AI 장면으로 소개하는 세로형 광고예요.", "a14": "팜올로지 스킨리셋드롭을 AI 장면으로 소개하는 세로형 광고예요.", "a15": "제트바를 AI로 만든 이야기 장면으로 소개하는 세로형 광고예요.", "a16": "제트바를 AI로 만든 이야기 장면으로 소개하는 세로형 광고예요.", "a17": "제트바를 AI로 만든 이야기 장면으로 소개하는 세로형 광고예요.", "a18": "이태리 정미소 제품을 AI 장면으로 보여주는 광고 소재예요.", "a19": "유니바이오 온테라88을 AI 장면으로 소개하는 광고 영상이에요.", "pk1ltv9jwKk": "외국인 여행자에게 K-드라마 속 한국 여행지를 소개하는 관광 숏폼이에요.", "P2cUVu7C304": "지그재그 10주년을 기념해 만든 SNS용 릴스예요.", "cRkwSuNh8mg": "지그재그 10주년을 기념해 만든 SNS용 릴스 두 번째 편이에요.", "YPHGFmtYpYE": "서울 브릿지워크 행사의 현장 분위기를 담은 홍보 스케치예요.", "zmqK2uvFAr0": "라운드랩 글로벌 셀럽 팝업스토어 현장을 담은 스케치 영상이에요.", "6Ta5-IEpm5E": "라운드랩 팝업스토어 현장을 세로로 짧게 담은 숏폼이에요.", "m4a4pASkKo0": "신한은행 '뛰어요' 런칭을 알리는 SNS 릴스예요.", "C3Mmcdx9yzk": "퍼퓸갤러리 매장과 향수를 감각적으로 담은 브랜드 스케치예요.", "GTKqdUZtxu8": "퍼퓸갤러리 매장 공간을 담은 브랜드 스케치예요.", "tGO9Cnyasig": "부산 곳곳을 배경으로 한 헤이즐로드의 여행 콘텐츠 시리즈예요.", "BWFt7rdULkk": "부산 곳곳을 배경으로 한 헤이즐로드의 여행 콘텐츠 시리즈예요.", "R0UEWRp-IcQ": "부산 곳곳을 배경으로 한 헤이즐로드의 여행 콘텐츠 시리즈예요.", "G4BXzd7ZmZQ": "외국인 출연자의 서울 한 달 살기를 따라가는 헤이즐로드 유튜브 콘텐츠예요.", "SLD4dITucNk": "외국인 출연자의 서울 한 달 살기를 따라가는 헤이즐로드 유튜브 콘텐츠예요.", "r4YY0eRoxPw": "외국인 출연자의 서울 한 달 살기를 따라가는 헤이즐로드 유튜브 콘텐츠예요.", "vgiJJScDXOU": "티크 제품의 제형과 모델 컷을 감각적으로 보여주는 숏폼이에요.", "qiByL_t0oNw": "티크 제품의 제형과 모델 컷을 감각적으로 보여주는 숏폼이에요.", "GEjeynQFdU0": "문화체육관광부 샤이니스타 공연을 소개하는 홍보 영상이에요.", "Ml6P89CUc_o": "독립영화 이야기를 나누는 그래송선미 토크쇼 콘텐츠예요.", "C6QSd6gY5es": "외국인 여행자의 김장 체험을 담은 한국관광공사 숏폼이에요.", "Lr9Ucn945-A": "전주의 먹거리와 볼거리를 담은 한국관광공사 여행 숏폼이에요.", "us-UsJmiBRE": "호텔에서의 여유로운 여행을 담은 한국관광공사 숏폼이에요.", "dlVsgq5Md1k": "전문가와 대화하듯 제품을 소개하는 프리티랩 토크쇼형 광고예요.", "yYwrgVm3NLw": "프리티랩 토크쇼형 광고를 세로 숏폼으로 다시 편집한 버전이에요.", "TVggxkkka2E": "융하인리히 지게차 공장과 장비를 소개하는 홍보 영상이에요.", "PoTneVtuc0o": "건강상회 대표가 브랜드와 제품을 직접 설명하는 인터뷰 영상이에요.", "jIWMC6ECHP0": "건강상회 제품에 대한 시민들의 이야기를 담은 인터뷰 숏폼이에요.", "kEjC4zEmpMk": "건강상회 제품에 대한 시민들의 이야기를 담은 인터뷰 숏폼이에요.", "ua91LjdVpyM": "울산막창 공장의 생산 과정과 대표 인터뷰를 담은 홍보 영상이에요.", "I6zCwAPPkbY": "올케어 마늘즙의 이야기를 인터뷰로 풀어낸 브랜디드 콘텐츠예요.", "sm5UXpCXW0o": "올케어 마늘즙의 이야기를 인터뷰로 풀어낸 브랜디드 콘텐츠예요.", "gLqwwuUM_ks": "올케어 마늘즙의 이야기를 인터뷰로 풀어낸 브랜디드 콘텐츠예요.", "PTSzWBhB_u8": "올케어 흑마늘즙의 핵심을 짧게 전하는 숏폼 광고예요.", "UfvTq7pDkHI": "약사가 감기약을 쉽게 설명해 주는 코리아약국 정보 콘텐츠예요.", "QoBmqwDFfxI": "무림환경그룹 42년의 역사를 돌아보는 기념 영상이에요.", "W94ka3eF6z0": "르셀리끄 화장품의 제형과 질감을 보여주는 숏폼이에요.", "BQ_aZR6wd7Q": "서울예스병원의 줄기세포 주사 치료를 소개하는 홍보 영상이에요.", "KYHiN8c7YpA": "서울예스병원 의료진이 관절 건강 정보를 알려주는 콘텐츠예요.", "g8dC_hNTyjw": "충남문화페스티벌의 공연과 현장 분위기를 담은 스케치예요.", "BFcaF6A76yk": "위드유이비인후과 의료진이 귀·코·목 건강 정보를 알려주는 콘텐츠예요.", "zXrkaDee9tc": "Cats 장비의 기능과 현장 모습을 소개하는 영상이에요.", "PzBHqdxM0d0": "루다법률사무소가 별제권을 질문과 답으로 쉽게 풀어준 숏폼이에요.", "live1": "지그재그와 슬로우앤드가 함께한 라이브커머스 방송이에요.", "live2": "지그재그 10주년 블랙업 라이브커머스 방송이에요."};
+    const works = list.map((x, i) => ({ brand: x[0], title: x[1], cat: x[2], desc: descs[x[3]] || '', type: x[0] + ' / ' + x[2], img: pics[x[3]] || '', noImg: !pics[x[3]], vid: clips[x[3]] || '', hasVid: !!clips[x[3]], vw: ["tQrERXEwuCk", "9tjzTxVUJ3M", "NBIseoCsXqg", "a01", "a02", "a03", "a19", "BFcaF6A76yk", "BQ_aZR6wd7Q", "BWFt7rdULkk", "C3Mmcdx9yzk", "G4BXzd7ZmZQ", "GEjeynQFdU0", "GTKqdUZtxu8", "I6zCwAPPkbY", "KYHiN8c7YpA", "Ml6P89CUc_o", "PoTneVtuc0o", "QoBmqwDFfxI", "R0UEWRp-IcQ", "SLD4dITucNk", "TVggxkkka2E", "UfvTq7pDkHI", "YPHGFmtYpYE", "dlVsgq5Md1k", "g8dC_hNTyjw", "gLqwwuUM_ks", "jIWMC6ECHP0", "r4YY0eRoxPw", "sm5UXpCXW0o", "tGO9Cnyasig", "ua91LjdVpyM", "zXrkaDee9tc", "zmqK2uvFAr0"].includes(x[3]) ? '260px' : '150px', get vratio() { return this.vw === '260px' ? '16 / 9' : '9 / 16'; }, get tall() { return this.vw !== '260px'; }, noVid: !clips[x[3]], stillImg: !clips[x[3]] && !!pics[x[3]], url: x[4] ? x[4].replace('https://', '').split('?')[0] : '영상 링크 준비 중', href: x[4], hasLink: !!x[4], tone: tones[(i * 5) % 6] }));
+    const find = (id) => works[list.findIndex((x) => x[3] === id)];
+    const perRow = 18, R = 680, rowsY = [-215, 0, 215], heights = ['115px', '135px', '100px'];
+    const cards = [];
+    rowsY.forEach((y, r) => {
+      for (let k = 0; k < perRow; k++) {
+        const wi = ((k + r * perRow) * 7) % works.length; const w = works[wi];
+        const a = (360 / perRow) * k + (r % 2 ? 360 / perRow / 2 : 0);
+        cards.push({ ...w, h: heights[(k + r) % 3], aria: w.brand + ' ' + w.title + ' 보기', tf: 'translateY(' + y + 'px) rotateY(' + a + 'deg) translateZ(' + R + 'px)', pick: () => { if (this.moved > 6) return; this.setState({ sel: wi }); } });
+      }
+    });
+    const cat = this.state.cat || '전체';
+    const cats = ['전체', '숏폼', '유튜브', '홍보 · 행사', '브랜디드 · 광고', '라이브커머스', 'AI 영상'].map((label) => {
+      const on = label === cat;
+      return { label, n: label === '전체' ? works.length : works.filter((w) => w.cat === label).length, on: on ? 'true' : 'false', bg: on ? t.fg : 'transparent', fg: on ? t.bg : t.fg, bd: on ? t.fg : '#3A3A3A', pick: () => this.setState({ cat: label, more: false }) };
+    });
+    const featured = ['tQrERXEwuCk', '9tjzTxVUJ3M', 'a01', 'sr0HCkBZ__Q', 'pk1ltv9jwKk', 'a06', 'zmqK2uvFAr0', 'm4a4pASkKo0', 'NBIseoCsXqg', 'a12'];
+    const keyOf = (w) => list[works.indexOf(w)][3];
+    const rank = (w) => { const f = featured.indexOf(keyOf(w)); return f < 0 ? 100 + works.indexOf(w) : f; };
+    const allListed = works.filter((w) => cat === '전체' || w.cat === cat).slice().sort((a, b) => cat === '전체' ? rank(a) - rank(b) : 0);
+    const moreN = Math.max(0, allListed.length - 10);
+    const listed = (this.state.more ? allListed : allListed.slice(0, 10)).map((w) => ({ ...w, ini: w.brand.slice(0, 2), mark: w.hasLink ? '↗' : '', cursor: w.hasLink ? 'pointer' : 'default', aria: w.brand + ' ' + w.title + (w.hasLink ? ' 영상 새 탭에서 열기' : ''), open: () => { if (w.hasLink) window.open(w.href, '_blank', 'noopener'); } }));
+    const reelSets = { 'AI 광고': ['a06', 'a08', 'a09', 'a12', 'a15', 'a18'], '브랜드 숏폼': ['P2cUVu7C304', 'cRkwSuNh8mg', 'm4a4pASkKo0', '6Ta5-IEpm5E', 'vgiJJScDXOU', 'qiByL_t0oNw', 'W94ka3eF6z0', 'yYwrgVm3NLw', 'PTSzWBhB_u8', 'kEjC4zEmpMk', 'PzBHqdxM0d0'], '여행 숏폼': ['pk1ltv9jwKk', 'C6QSd6gY5es', 'Lr9Ucn945-A', 'us-UsJmiBRE'] };
+    const rcat = reelSets[this.state.rcat] ? this.state.rcat : 'AI 광고';
+    const reelIds = reelSets[rcat];
+    const reelClips = { 'P2cUVu7C304': 'media/f80049fa6c99b9c2864c0d7502c55aca.mp4', 'm4a4pASkKo0': 'media/655d174d5e65791676b813407c1195e3.mp4', '6Ta5-IEpm5E': 'media/864f739bdd65b4829647e4958eada203.mp4', 'PzBHqdxM0d0': 'media/9a0fd61dbbf5d6eeda54a4ae53a064d7.mp4' };
+    const rclip = (id) => reelClips[id] || clips[id] || '';
+    const reelCats = Object.keys(reelSets).map((label) => { const on = label === rcat; return { label, on: on ? 'true' : 'false', bg: on ? t.fg : 'transparent', fg: on ? t.bg : t.fg, bd: on ? t.fg : '#3A3A3A', pick: () => { this.setState({ rcat: label, idx: 0 }); if (this.reel) this.reel.scrollTo({ top: 0 }); } }; });
+    const tall = {"a04": "media/32fc2b27574fec58415ad895a53f2bad.jpg", "a05": "media/67f44d2f6452cb8c6f7461c6b59c720f.jpg", "a06": "media/e73c8e0601fe215821faa2a12c8c3d78.jpg", "a07": "media/d54acb8b9400912f2916dc93d75fb103.jpg", "a08": "media/eddf18701fbd69b81ec43af7b9e4449a.jpg", "a09": "media/9816f2af388e5fa3e99b4a204f9d4e5c.jpg", "a10": "media/13f0dbd745aa7a99189c6169e41ad4e2.jpg", "a11": "media/c736482163d87337e2301b652eb5c836.jpg", "a12": "media/df3928cf8b1762a429050a0dd597253b.jpg", "a13": "media/1fb35de6fdd6e650c1f2810519755303.jpg", "a14": "media/9623d51bc98e9a026e923253e123e6b7.jpg", "a15": "media/0613a5ed05d5b5d65a2117c09106929c.jpg", "a16": "media/4dd5501ddb4a4fe68e38455e21bc4c0e.jpg", "a17": "media/452f7b71db7bc1f714b19e48234204d8.jpg", "a18": "media/44cc4d27f3e8d784a30bee8879682db1.jpg", "6Ta5-IEpm5E": "media/eaf75abe845bac5bf4f6d3d9d5d9e4d1.jpg", "P2cUVu7C304": "media/b27a56ba00585d9f09704fba8307f4e8.jpg", "PzBHqdxM0d0": "media/2b6b6bcf6d5aeea2c30cd1f9213bfae5.jpg", "m4a4pASkKo0": "media/afe933699b168a6ade677ef0c6df48f2.jpg", "pk1ltv9jwKk": "media/20412fedd8bbe21f69dad8495df39866.jpg", "vgiJJScDXOU": "media/a16c3edea00b9d36b97ecfbc0d352d03.jpg"};
+    const reelTones = ['#262626', '#303030', '#1E1E1E', '#383838', '#2A2A2A', '#222222'];
+    const liked = this.state.liked || {};
+    const reels = reelIds.map((id, i) => {
+      const w = find(id); const on = i === this.state.idx;
+      return { i: String(i), type: w.brand, title: w.title, meta: w.brand, brand: w.brand, img: rclip(id) ? '' : (tall[id] || pics[id] || ''), noImg: !rclip(id) && !tall[id] && !pics[id], vid: rclip(id), poster: tall[id] || pics[id] || '', still: on && !rclip(id), href: w.href, tone: reelTones[i % reelTones.length], active: on, cur: on ? 'true' : 'false', op: on ? 1 : 0.45, go: () => this.goReel(i),
+        likedAttr: liked[i] ? 'true' : 'false', heartFill: liked[i] ? '#FF3B5C' : 'none', heartStroke: liked[i] ? '#FF3B5C' : '#FFFFFF', like: () => this.setState({ liked: { ...liked, [i]: !liked[i] } }) };
+    });
+    this.reelN = reels.length;
+    const reelPlays = !!rclip(reelIds[this.state.idx]);
+    this.reelPlaying = reelPlays;
+    const services = [
+      { en: 'Brand Film', head: '브랜드의 이야기를,\n한 편의 영상으로.', desc: '기획안·콘티부터 촬영, 편집, 색보정까지. 처음 그린 그림이 끝까지 갑니다.', pic: ["C3Mmcdx9yzk", "zmqK2uvFAr0", "TVggxkkka2E"], ratio: '16 / 9', aria: '브랜드필름 문의' },
+      { en: 'Short-form · Meta Ads', head: '넘기다 멈추게 하는\n세로 영상.', desc: '릴스·쇼츠·메타 광고용 숏폼. 크리에이터 캠페인 기획까지 함께합니다.', pic: ["cRkwSuNh8mg", "vgiJJScDXOU", "m4a4pASkKo0"], ratio: '4 / 3', aria: '숏폼 문의' },
+      { en: 'YouTube · Web Show', head: '구성부터 같이,\n채널 콘텐츠.', desc: '웹예능과 채널 콘텐츠. 구성작가와 함께 구성하고 멀티캠으로 촬영합니다.', pic: ["tGO9Cnyasig", "Ml6P89CUc_o", "G4BXzd7ZmZQ"], ratio: '16 / 9', aria: '유튜브 콘텐츠 문의' },
+      { en: 'AI Film', head: '찍기 어려운 장면은,\nAI로.', desc: 'AI 생성과 실사 합성. 생성 전에 스토리보드를 먼저 보여드려요.', pic: ["a01", "a09", "a15"], ratio: '4 / 3', aria: 'AI 영상 문의' }
+    ].map((s) => ({ ...s, tiles: s.pic.filter(Boolean).map((id, i) => { const w = find(id); return { img: w.img, noImg: w.noImg, brand: w.brand, span: i === 0 ? 'span 2' : (s.pic.filter(Boolean).length === 2 ? 'span 2' : 'span 1'), ratio: i === 0 ? s.ratio : (s.pic.filter(Boolean).length === 2 ? '3 / 1' : '1 / 1') }; }) }));
+    const stepData = [
+      { no: '01', name: '문의 · 미팅', desc: '영상 종류, 예산, 일정, 참고 영상을 듣고 어떤 영상이 맞을지 같이 방향을 잡습니다.', time: '1~2일', gets: ['방향 정리'] },
+      { no: '02', name: '견적 · 계약', desc: '범위를 정해 견적서를 드리고 계약합니다. 계약할 때 50%.', time: '1~3일', gets: ['견적서', '계약서'] },
+      { no: '03', name: '기획안 · 콘티', desc: '컨셉과 장면 구성을 먼저 보여드리고, 컨펌을 받은 뒤에 움직입니다.', time: '3~6일', gets: ['기획안', '콘티 · 스토리보드'] },
+      { no: '04', name: '촬영 준비', desc: '캐스팅, 로케이션, 소품, 장비를 정하고 촬영 당일 동선까지 짭니다.', time: '5~10일', gets: ['콜시트', '촬영 일정표'] },
+      { no: '05', name: '촬영', desc: '준비한 콘티대로, 대부분 하루 안에 끝냅니다. 현장에서 같이 보셔도 돼요.', time: '1일', gets: ['현장 모니터링'] },
+      { no: '06', name: '편집 · 수정', desc: '컷편집, 색보정, BGM·효과음, 자막까지 입혀 시사하고 피드백대로 수정합니다.', time: '5~10일', gets: ['1차 편집본', '수정본'] },
+      { no: '07', name: '납품', desc: '쓰실 곳에 맞는 비율과 포맷으로 전달합니다. 납품 후 잔금 50%.', time: '1일', gets: ['최종 파일', '가로 · 세로 버전'] }
+    ];
+    const clients = ['한국관광공사', '서울시', '문화체육관광부', '신한은행', '지그재그', '라운드랩', 'DELSEY', '로와이드', '퍼퓸갤러리', '티크', '프리티랩', '융하인리히', '무림환경그룹', '서울예스병원', '위드유이비인후과', '코리아약국', '건강상회', '올케어', '헤이즐로드', '푸드123', '슬로우앤드', '블랙업', '르셀리끄', '루다법률사무소'];
+    const clientRows = [{ hidden: 'false', items: clients }, { hidden: 'true', items: clients }];
+    const ps = this.state.pstep || 0;
+    const steps = stepData.map((s, i) => ({ ...s, aria: s.no + ' ' + s.name, cur: i === ps ? 'true' : 'false', railFg: i === ps ? '#FFFFFF' : (i < ps ? '#A6A6A6' : '#7E7E7E'), go: () => this.goStep(i) }));
+    const reelTf = 'translateY(' + (-ps) + 'em)';
+    const cur = stepData[ps];
+    const qa = [
+      ['견적은 어떻게 받나요?', '아래 문의 양식에 영상 종류, 예산 범위, 일정을 남겨주시면 범위를 확인하고 견적서를 보내드려요.'],
+      ['제작 기간은 얼마나 걸리나요?', '브랜드필름은 기획부터 납품까지 보통 3~5주, 숏폼·메타소재는 1~2주 정도예요. 촬영 규모와 컨펌 속도에 따라 달라져요.'],
+      ['편집만 맡길 수 있나요?', '네. 찍어둔 영상을 받아 컷편집, 자막, 색보정, 사운드까지 맡아요.'],
+      ['수정은 몇 번까지 되나요?', '[수정 횟수] 기본 포함이고, 그 이상은 범위에 따라 협의해요.'],
+      ['결제는 어떻게 하나요?', '계약할 때 50%, 납품 후 50%가 기본이에요.'],
+      ['AI 영상도 만드나요?', '네. 실사로 찍기 어려운 장면을 AI로 만들고, 실사와 섞기도 해요. 생성 전에 스토리보드를 먼저 보여드려요.']
+    ];
+    const faqs = qa.map((x, i) => ({ q: x[0], a: x[1], open: this.state.faq === i, exp: this.state.faq === i ? 'true' : 'false', sign: this.state.faq === i ? '−' : '+', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) }));
+    const kinds = ['브랜드필름', '숏폼 · 광고소재', '유튜브 · 웹예능', 'AI 영상', '촬영만', '편집만'].map((label) => {
+      const on = !!this.state.kinds[label];
+      return { label, on: on ? 'true' : 'false', bg: on ? t.invfg : 'transparent', fg: on ? t.invbg : t.invfg, bd: on ? t.invfg : 'rgba(127,127,127,0.5)', pick: () => this.setState({ kinds: { ...this.state.kinds, [label]: !this.state.kinds[label] } }) };
+    });
+    const mp = (id) => pics[id] ? 'center / cover url(' + pics[id] + ')' : '#3A3A3A';
+    const menuPics = { work: mp('YPHGFmtYpYE'), index: mp('tGO9Cnyasig'), reels: mp('P2cUVu7C304'), services: mp('delsey'), process: mp('zmqK2uvFAr0'), contact: mp('C3Mmcdx9yzk') };
+    const sel0 = this.state.sel >= 0 ? works[this.state.sel] : works[0];
+    const selTall = sel0.hasVid && sel0.tall;
+    const sel = { ...sel0, vratio: sel0.vratio, aria: sel0.brand + ' ' + sel0.title, tsz: selTall ? '18px' : '22px', dw: selTall ? 'min(420px, calc(100vw - 32px), calc((100vh - 360px) * 9 / 16 + 24px))' : 'min(1040px, calc(100vw - 48px), calc((100vh - 300px) * 16 / 9 + 24px))' };
+    return {
+      grain: this.props.grain ?? 0.1,
+      reelCats, hasMore: moreN > 0, fadeOn: moreN > 0 && !this.state.more, moreBelow: moreN > 0 && !!this.state.more, moreOpen: this.state.more ? 'true' : 'false', moreLabel: this.state.more ? '접기' : '더보기 (' + moreN + '편)', toggleMore: () => this.setState({ more: !this.state.more }),
+      reelPlays, reelStill: !reelPlays, soundOn: this.state.sound ? 'true' : 'false', soundLabel: this.state.sound ? '소리 끄기' : '소리 켜기', toggleSound: () => this.setState({ sound: !this.state.sound }),
+      t, cards, cats, listed, menuPics, sel, reels, services, steps, faqs, kinds, cur, clientRows,
+      procRef: this.procRef, ptextRef: this.ptextRef, railRef: this.railRef, reelTf,
+      hasSel: this.state.sel >= 0,
+      closeSel: () => this.setState({ sel: -1 }),
+      menuOpen: this.state.menu, menuClosed: !this.state.menu, menuExp: this.state.menu ? 'true' : 'false', menuLabel: this.state.menu ? 'Close' : 'Menu',
+      menuCls: this.state.menu ? 'menu open' : 'menu', menuHidden: this.state.menu ? 'false' : 'true',
+      toggleMenu: () => this.setState({ menu: !this.state.menu, toast: false }),
+      toastCls: this.state.toast ? 'toast open' : 'toast',
+      toastClose: () => { clearTimeout(this.toastTimer); this.setState({ toast: false }); },
+      toastEnter: () => { this.toastHover = true; },
+      toastLeave: () => { this.toastHover = false; if (this.toastLate) { this.toastLate = false; this.setState({ toast: false }); } },
+      closeMenu: () => this.setState({ menu: false }),
+      sent: this.state.sent, notSent: !this.state.sent,
+      send: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false, kinds: {} }),
+      rootRef: this.rootRef, cylRef: this.cylRef, pctRef: this.pctRef, reelRef: this.reelRef,
+      camRef: this.camRef, barTRef: this.barTRef, barBRef: this.barBRef, introRef: this.introRef, heroTextRef: this.heroTextRef,
+      down: this.down, wheel: this.wheel, onReel: this.onReel, reelEnter: this.reelEnter, reelLeave: this.reelLeave
+    };
+  }
+}
+
+__mount(Component);
+</script>
+</body>
+</html>
